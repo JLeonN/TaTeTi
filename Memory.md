@@ -18,4 +18,5 @@ Este archivo conserva decisiones y aprendizajes útiles para trabajos futuros en
 
 ## Decisiones y aprendizajes
 
+- 2026-11-28: El POCO de pruebas bloquea `adb input tap`; el script y la guía de `Y:/Yoomat75/Control Android por USB del teléfono de pruebas/` permiten tocar mediante `uinput`. Android está en `src-capacitor/android`; el instalador genérico intenta usar `android/` en la raíz y falla. Para pruebas, compilar con publicidad de prueba y restaurar la configuración original.
 - 2026-11-28: Se adopta una memoria breve y revisable para conservar contexto útil entre trabajos, sin duplicar el historial de Git ni los planes.

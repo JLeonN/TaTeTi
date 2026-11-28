@@ -39,6 +39,7 @@
       :nombre-jugador-o="nombreJugadorO"
       :puntos-ganados="puntosGanadosPartida"
       :puntaje-total="puntajeTotal"
+      :invitacion-tienda="invitacionTienda"
       @reiniciar="reiniciarJuego"
     />
 
@@ -96,12 +97,14 @@ import ModalConfirmacion from 'src/components/Modales/ModalConfirmacion.vue'
 import { inicializarBaseEstadisticas } from 'src/Servicios/Estadisticas/BaseDatosEstadisticas'
 import { registroPartida } from 'src/Servicios/Estadisticas/RegistroPartida'
 import { usarEconomia } from 'src/Servicios/Economia/ServicioEconomia'
+import { registrarInvitacionTienda } from 'src/Servicios/Economia/InvitacionTienda'
+import { catalogoArticulos } from 'src/Servicios/Economia/CatalogoTienda'
 
 const { t } = useI18n()
 const nombreIA = ref('')
 const { nombreUsuario, cargarNombre } = useConfiguracion()
 const { fichaUsuario, fichaIA, cargarFichaUsuario, guardarFichaUsuario } = useFichaJugador()
-const { equipamiento } = usarEconomia()
+const { equipamiento, articulosAdquiridos, economiaDisponible } = usarEconomia()
 
 const {
   tablero,
@@ -137,6 +140,7 @@ const mostrarModal = ref(false)
 const mostrarSelectorFicha = ref(false)
 const fichaSeleccionada = ref('X')
 const puntosGanadosPartida = ref(null)
+const invitacionTienda = ref('')
 
 // Computeds para racha y derrotas actuales
 const rachaActual = computed(() => obtenerRacha(dificultadActual.value))
@@ -310,6 +314,13 @@ watch(juegoTerminado, async (nuevoValor) => {
     )
     puntosGanadosPartida.value = resultadoPuntuacion.puntosGanados
     await registroPartida.finalizar(resultado, resultadoPuntuacion, combinacionGanadora.value)
+    invitacionTienda.value = await registrarInvitacionTienda(
+      resultado,
+      resultadoPuntuacion.puntajeTotal,
+      economiaDisponible.value
+        ? articulosAdquiridos.value
+        : new Set(catalogoArticulos.map((articulo) => articulo.id)),
+    )
 
     console.log('🎯 Resultado procesado:', {
       resultado,

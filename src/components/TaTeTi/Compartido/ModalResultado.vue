@@ -51,6 +51,14 @@
           <i class="ti ti-refresh icono-md"></i>
           <span>{{ t('juego.jugarDeNuevo') }}</span>
         </button>
+        <div v-if="invitacionTienda" class="invitacion-tienda">
+          <span>{{ t(`invitacionTienda.${invitacionTienda}`) }}</span>
+          <span>{{ t('invitacionTienda.saldoDisponible', { puntos: puntajeTotal }) }}</span>
+          <router-link class="boton-tienda" to="/tienda">
+            <i class="ti ti-trophy icono-md"></i>
+            {{ t('invitacionTienda.verTienda') }}
+          </router-link>
+        </div>
       </div>
     </div>
   </transition>
@@ -92,6 +100,10 @@ const props = defineProps({
     type: Number,
     default: null,
   },
+  invitacionTienda: {
+    type: String,
+    default: '',
+  },
 })
 
 const emit = defineEmits(['reiniciar', 'update:modelValue'])
@@ -128,20 +140,21 @@ const manejarReiniciar = () => {
   background-color: var(--color-modal-fondo);
   border: 3px solid var(--color-borde-modal);
   border-radius: 16px;
-  padding: 40px 32px;
+  padding: 24px 32px;
   max-width: 400px;
   max-height: calc(var(--altura-pantalla) - var(--espacio-inferior-contenido) - 40px);
   width: 90%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
   overflow-y: auto;
   box-shadow: 0 10px 40px var(--sombra-modal);
   animation: modal-scale 0.3s ease-out;
 }
 .modal-icono {
-  font-size: 5rem;
+  font-size: 4rem;
+  line-height: 1;
   animation: icono-bounce 0.6s ease-out;
 }
 .modal-mensaje {
@@ -169,7 +182,7 @@ const manejarReiniciar = () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 16px 24px;
+  padding: 0;
   border-radius: 12px;
   font-size: 1.5rem;
   font-weight: bold;
@@ -237,6 +250,27 @@ const manejarReiniciar = () => {
 .modal-contenido button {
   animation: boton-fade-in 0.5s ease-out 0.5s backwards;
 }
+.invitacion-tienda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--color-texto-secundario);
+}
+.boton-tienda {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-turno-activo);
+  border: 1px solid var(--color-turno-activo);
+  border-radius: 10px;
+  background-color: var(--color-fondo-alterno);
+  font-weight: bold;
+  padding: 10px 16px;
+  text-decoration: none;
+}
 /* Animación de entrada del modal */
 @keyframes modal-scale {
   from {
@@ -293,7 +327,7 @@ const manejarReiniciar = () => {
 }
 @media (max-width: 600px) {
   .modal-contenido {
-    padding: 32px 24px;
+    padding: 20px 24px;
     width: 100%;
   }
   .modal-icono {
