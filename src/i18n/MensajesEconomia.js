@@ -1182,4 +1182,64 @@ agregarIdioma(
   },
 )
 
+const textosColecciones = {
+  'es-AR': [
+    ['Colores', 'Clásica', 'Figuras geométricas', 'Elementos'],
+    'Combiná fichas y tableros de distintas colecciones a tu gusto.',
+    'Todavía no tenés artículos de esta colección.',
+  ],
+  'en-US': [
+    ['Colors', 'Classic', 'Geometric shapes', 'Elements'],
+    'Mix and match pieces and boards from different collections.',
+    'You do not own any items from this collection yet.',
+  ],
+  'pt-BR': [
+    ['Cores', 'Clássica', 'Formas geométricas', 'Elementos'],
+    'Combine peças e tabuleiros de coleções diferentes como quiser.',
+    'Você ainda não possui itens desta coleção.',
+  ],
+  'fr-FR': [
+    ['Couleurs', 'Classique', 'Formes géométriques', 'Éléments'],
+    'Combinez librement les pièces et les plateaux de différentes collections.',
+    'Vous ne possédez encore aucun article de cette collection.',
+  ],
+  'it-IT': [
+    ['Colori', 'Classica', 'Forme geometriche', 'Elementi'],
+    'Combina liberamente pedine e tabelloni di collezioni diverse.',
+    'Non possiedi ancora articoli di questa collezione.',
+  ],
+  'de-DE': [
+    ['Farben', 'Klassisch', 'Geometrische Formen', 'Elemente'],
+    'Kombiniere Figuren und Spielbretter aus verschiedenen Kollektionen.',
+    'Du besitzt noch keine Artikel aus dieser Kollektion.',
+  ],
+  'ja-JP': [
+    ['色', 'クラシック', '幾何学模様', '元素'],
+    '異なるコレクションのコマと盤面を自由に組み合わせられます。',
+    'このコレクションのアイテムはまだありません。',
+  ],
+  'ko-KR': [
+    ['색상', '클래식', '기하학 도형', '원소'],
+    '다른 컬렉션의 말과 보드를 자유롭게 조합하세요.',
+    '아직 이 컬렉션의 아이템이 없습니다.',
+  ],
+  'sv-SE': [
+    ['Färger', 'Klassisk', 'Geometriska former', 'Element'],
+    'Kombinera pjäser och spelplaner från olika samlingar som du vill.',
+    'Du har inga föremål från den här samlingen ännu.',
+  ],
+  'nb-NO': [
+    ['Farger', 'Klassisk', 'Geometriske former', 'Elementer'],
+    'Kombiner brikker og brett fra ulike samlinger som du vil.',
+    'Du har ingen gjenstander fra denne samlingen ennå.',
+  ],
+}
+for (const [idioma, [nombres, combinar, vacia]] of Object.entries(textosColecciones)) {
+  mensajesEconomia[idioma].tienda.colecciones = Object.fromEntries(
+    ['colores', 'clasica', 'figuras', 'elementos'].map((id, indice) => [id, nombres[indice]]),
+  )
+  mensajesEconomia[idioma].inventario.combinarColecciones = combinar
+  mensajesEconomia[idioma].inventario.coleccionVacia = vacia
+}
+
 export default mensajesEconomia

@@ -77,98 +77,124 @@
         {{ mensajeEstado }}
       </p>
 
-      <section class="seccion-inventario">
-        <h2 class="titulo-seccion-inventario">{{ t('inventario.tablerosTitulo') }}</h2>
-        <div class="panel-inventario">
-          <div class="carrusel-colores" role="list" :aria-label="t('inventario.tablerosTitulo')">
-            <button
-              v-for="articulo in articulosDisponiblesPorCategoria('tablero')"
-              :key="articulo.id"
-              class="item-color item-tablero"
-              type="button"
-              role="listitem"
-              :class="{ activo: tableroEquipado === articulo.id }"
-              :aria-label="textoAccesibleTablero(articulo)"
-              @click="equiparTableroSeleccionado(articulo.id)"
+      <p class="aviso-colecciones">{{ t('inventario.combinarColecciones') }}</p>
+      <ColeccionesDesplegables :colecciones="coleccionesTraducidas">
+        <template #contenido="{ coleccion }">
+          <p v-if="!articulosDisponibles(coleccion.id).length" class="aviso-colecciones">
+            {{ t('inventario.coleccionVacia') }}
+          </p>
+          <template v-if="coleccion.id === 'colores'">
+            <section
+              v-for="ficha in fichasParticipantes"
+              :key="`colores-${ficha}`"
+              class="seccion-inventario"
             >
-              <VistaPreviaTablero class="vista-item-tablero" :tablero-id="articulo.id" />
-              <span class="nombre-color">{{ t(articulo.claveNombre) }}</span>
-            </button>
-          </div>
-        </div>
-      </section>
+              <h2 class="titulo-seccion-inventario">{{ tituloSeleccion(ficha, 'color') }}</h2>
+              <div class="panel-inventario">
+                <div
+                  class="carrusel-colores"
+                  role="list"
+                  :aria-label="tituloSeleccion(ficha, 'color')"
+                >
+                  <button
+                    v-for="articulo in articulosDisponibles(coleccion.id, 'color')"
+                    :key="`${ficha}-${articulo.id}`"
+                    class="item-color"
+                    type="button"
+                    role="listitem"
+                    :class="{
+                      activo: equipamiento[ficha].color === articulo.id,
+                      fluor: esArticuloFluor(articulo),
+                    }"
+                    :style="obtenerEstiloArticulo(articulo)"
+                    :aria-label="textoAccesibleColor(ficha, articulo)"
+                    @click="equipar(ficha, 'color', articulo.id)"
+                  >
+                    <FichaVisual class="simbolo-color" :ficha="ficha" :color-id="articulo.id" />
+                    <span class="nombre-color">{{ t(articulo.claveNombre) }}</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </template>
 
-      <section
-        v-for="ficha in fichasParticipantes"
-        :key="`colores-${ficha}`"
-        class="seccion-inventario"
-      >
-        <h2 class="titulo-seccion-inventario">{{ tituloSeleccion(ficha, 'color') }}</h2>
-        <div class="panel-inventario">
-          <div class="carrusel-colores" role="list" :aria-label="tituloSeleccion(ficha, 'color')">
-            <button
-              v-for="articulo in articulosDisponiblesPorCategoria('color')"
-              :key="`${ficha}-${articulo.id}`"
-              class="item-color"
-              type="button"
-              role="listitem"
-              :class="{
-                activo: equipamiento[ficha].color === articulo.id,
-                fluor: esArticuloFluor(articulo),
-              }"
-              :style="obtenerEstiloArticulo(articulo)"
-              :aria-label="textoAccesibleColor(ficha, articulo)"
-              @click="equipar(ficha, 'color', articulo.id)"
+          <template v-if="articulosDisponibles(coleccion.id, 'simbolo').length">
+            <section
+              v-for="ficha in fichasParticipantes"
+              :key="`simbolos-${ficha}`"
+              class="seccion-inventario"
             >
-              <FichaVisual class="simbolo-color" :ficha="ficha" :color-id="articulo.id" />
-              <span class="nombre-color">{{ t(articulo.claveNombre) }}</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section
-        v-for="ficha in fichasParticipantes"
-        :key="`simbolos-${ficha}`"
-        class="seccion-inventario"
-      >
-        <h2 class="titulo-seccion-inventario">{{ tituloSeleccion(ficha, 'simbolo') }}</h2>
-        <div class="panel-inventario">
-          <div class="carrusel-colores" role="list" :aria-label="tituloSeleccion(ficha, 'simbolo')">
-            <button
-              v-for="articulo in articulosDisponiblesPorCategoria('simbolo')"
-              :key="`${ficha}-${articulo.id}`"
-              class="item-color"
-              type="button"
-              role="listitem"
-              :class="{ activo: equipamiento[ficha].simbolo === articulo.id }"
-              :disabled="simboloEnUso(ficha, articulo.id)"
-              :aria-label="textoAccesibleSimbolo(ficha, articulo)"
-              @click="equipar(ficha, 'simbolo', articulo.id)"
-            >
-              <FichaVisual class="simbolo-color" :ficha="ficha" :simbolo-id="articulo.id" />
-              <span class="nombre-color">{{ t(articulo.claveNombre) }}</span>
-              <span
-                v-if="simboloEnUso(ficha, articulo.id)"
-                v-desplazar-si-desborda
-                class="estado-no-disponible"
-                aria-hidden="true"
+              <h2 class="titulo-seccion-inventario">{{ tituloSeleccion(ficha, 'simbolo') }}</h2>
+              <div class="panel-inventario">
+                <div
+                  class="carrusel-colores"
+                  role="list"
+                  :aria-label="tituloSeleccion(ficha, 'simbolo')"
+                >
+                  <button
+                    v-for="articulo in articulosDisponibles(coleccion.id, 'simbolo')"
+                    :key="`${ficha}-${articulo.id}`"
+                    class="item-color"
+                    type="button"
+                    role="listitem"
+                    :class="{ activo: equipamiento[ficha].simbolo === articulo.id }"
+                    :disabled="simboloEnUso(ficha, articulo.id)"
+                    :aria-label="textoAccesibleSimbolo(ficha, articulo)"
+                    @click="equipar(ficha, 'simbolo', articulo.id)"
+                  >
+                    <FichaVisual class="simbolo-color" :ficha="ficha" :simbolo-id="articulo.id" />
+                    <span class="nombre-color">{{ t(articulo.claveNombre) }}</span>
+                    <span
+                      v-if="simboloEnUso(ficha, articulo.id)"
+                      v-desplazar-si-desborda
+                      class="estado-no-disponible"
+                      aria-hidden="true"
+                    >
+                      <span class="cinta-estado">
+                        <span class="texto-cinta">
+                          {{ textoSimboloEnUso(ficha)
+                          }}<span class="separador-cinta">&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+                        </span>
+                        <span class="texto-cinta texto-cinta--repetido">
+                          {{ textoSimboloEnUso(ficha)
+                          }}<span class="separador-cinta">&nbsp;&nbsp;•&nbsp;&nbsp;</span>
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </template>
+          <section
+            v-if="articulosDisponibles(coleccion.id, 'tablero').length"
+            class="seccion-inventario"
+          >
+            <h2 class="titulo-seccion-inventario">{{ t('inventario.tablerosTitulo') }}</h2>
+            <div class="panel-inventario">
+              <div
+                class="carrusel-colores"
+                role="list"
+                :aria-label="t('inventario.tablerosTitulo')"
               >
-                <span class="cinta-estado">
-                  <span class="texto-cinta">
-                    {{ textoSimboloEnUso(ficha)
-                    }}<span class="separador-cinta">&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-                  </span>
-                  <span class="texto-cinta texto-cinta--repetido">
-                    {{ textoSimboloEnUso(ficha)
-                    }}<span class="separador-cinta">&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-                  </span>
-                </span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
+                <button
+                  v-for="articulo in articulosDisponibles(coleccion.id, 'tablero')"
+                  :key="articulo.id"
+                  class="item-color item-tablero"
+                  type="button"
+                  role="listitem"
+                  :class="{ activo: tableroEquipado === articulo.id }"
+                  :aria-label="textoAccesibleTablero(articulo)"
+                  @click="equiparTableroSeleccionado(articulo.id)"
+                >
+                  <VistaPreviaTablero class="vista-item-tablero" :tablero-id="articulo.id" />
+                  <span class="nombre-color">{{ t(articulo.claveNombre) }}</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </template>
+      </ColeccionesDesplegables>
     </div>
   </q-page>
 </template>
@@ -178,9 +204,11 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   obtenerArticulo,
-  obtenerArticulosPorCategoria,
+  obtenerArticulosPorColeccion,
+  coleccionesTienda,
 } from 'src/Servicios/Economia/CatalogoTienda'
 import { useEquipamiento } from 'src/components/Composables/useEquipamiento'
+import ColeccionesDesplegables from 'src/components/Tienda/ColeccionesDesplegables.vue'
 import FichaVisual from 'src/components/TaTeTi/Compartido/FichaVisual.vue'
 import VistaPreviaTablero from 'src/components/TaTeTi/Compartido/VistaPreviaTablero.vue'
 import { useFichaJugador } from 'src/components/Composables/UseFichaJugador'
@@ -231,9 +259,17 @@ const vDesplazarSiDesborda = {
     observadoresDesbordamiento.delete(elemento)
   },
 }
-const articulosDisponiblesPorCategoria = (categoria) =>
-  obtenerArticulosPorCategoria(categoria).filter((articulo) =>
-    articulosAdquiridos.value.has(articulo.id),
+const coleccionesTraducidas = computed(() =>
+  coleccionesTienda.map((coleccion) => ({
+    ...coleccion,
+    titulo: t(coleccion.claveNombre),
+  })),
+)
+const articulosDisponibles = (coleccion, categoria) =>
+  obtenerArticulosPorColeccion(coleccion).filter(
+    (articulo) =>
+      articulosAdquiridos.value.has(articulo.id) &&
+      (!categoria || articulo.categoria === categoria),
   )
 const nombreArticulo = (id) => {
   const articulo = obtenerArticulo(id)
@@ -511,7 +547,7 @@ onMounted(async () => {
   line-height: 1;
 }
 .seccion-inventario {
-  margin-bottom: 14px;
+  margin: 8px 0 4px;
 }
 .titulo-seccion-inventario {
   margin: 0 0 7px 2px;
@@ -519,27 +555,23 @@ onMounted(async () => {
   font-size: 0.95rem;
   font-weight: 800;
   line-height: 1.15;
+  text-align: center;
 }
 .panel-inventario {
-  padding: 10px;
+  padding: 8px;
   background-color: var(--color-fondo-alterno);
   border: 1px solid var(--color-borde-tablero);
   border-radius: 12px;
 }
 .carrusel-colores {
   display: grid;
-  grid-auto-columns: 94px;
-  grid-auto-flow: column;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
   gap: 9px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  padding: 2px 2px 8px;
-  scroll-padding-inline: 2px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
 }
-.carrusel-colores::-webkit-scrollbar {
-  display: none;
+.aviso-colecciones {
+  color: var(--color-texto-secundario);
+  font-size: 0.85rem;
+  margin: 12px 2px;
 }
 .item-color {
   position: relative;
@@ -703,9 +735,6 @@ onMounted(async () => {
   }
 }
 @media (max-width: 600px) {
-  .carrusel-colores {
-    grid-auto-columns: 88px;
-  }
   .texto-boton-cabecera {
     display: none;
   }

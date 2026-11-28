@@ -124,7 +124,7 @@ Codex es responsable de ejecutar y revisar las comprobaciones de este plan. Prio
 
 ### Comprobaciones automatizadas
 
-- [ ] Ejecutar `npm test`, `npm run probar-estadisticas`, `npm run validar-idiomas` y `npm run lint`; investigar y resolver fallos relacionados con los cambios, informando cualquier fallo ajeno que no pueda resolverse dentro del alcance.
+- [x] Ejecutar `npm test`, `npm run probar-estadisticas`, `npm run validar-idiomas` y `npm run lint`; investigar y resolver fallos relacionados con los cambios, informando cualquier fallo ajeno que no pueda resolverse dentro del alcance.
 
 ### Verificaciones funcionales a cargo de Codex
 
@@ -155,4 +155,4 @@ Codex es responsable de ejecutar y revisar las comprobaciones de este plan. Prio
 
 Fecha de creación: 28 de noviembre de 2026
 Fecha de última actualización: 28 de noviembre de 2026
-Estado: BORRADOR
+Estado: EN PROCESO

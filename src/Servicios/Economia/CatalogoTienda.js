@@ -5,12 +5,25 @@ export const MAXIMO_ANUNCIOS_DIARIOS = 3
 const crearColor = (articulo) => ({
   ...articulo,
   categoria: 'color',
+  coleccion: 'colores',
   representacion: null,
 })
 
 const crearTablero = (articulo) => ({
   ...articulo,
   categoria: 'tablero',
+  coleccion:
+    articulo.id === 'tableroFuegoHielo'
+      ? 'elementos'
+      : [
+            'tableroTrianguloMistico',
+            'tableroLaberintoCuadrado',
+            'tableroEstrellaCelestial',
+            'tableroNucleoHexagonal',
+            'tableroFestivalGeometrico',
+          ].includes(articulo.id)
+        ? 'figuras'
+        : 'clasica',
 })
 
 export const catalogoArticulos = Object.freeze([
@@ -145,6 +158,7 @@ export const catalogoArticulos = Object.freeze([
   {
     id: 'simboloX',
     categoria: 'simbolo',
+    coleccion: 'clasica',
     claveNombre: 'tienda.simbolos.x',
     precio: 0,
     inicial: true,
@@ -154,6 +168,7 @@ export const catalogoArticulos = Object.freeze([
   {
     id: 'simboloO',
     categoria: 'simbolo',
+    coleccion: 'clasica',
     claveNombre: 'tienda.simbolos.o',
     precio: 0,
     inicial: true,
@@ -163,6 +178,7 @@ export const catalogoArticulos = Object.freeze([
   {
     id: 'simboloTriangulo',
     categoria: 'simbolo',
+    coleccion: 'figuras',
     claveNombre: 'tienda.simbolos.triangulo',
     precio: 120,
     inicial: false,
@@ -172,6 +188,7 @@ export const catalogoArticulos = Object.freeze([
   {
     id: 'simboloCuadrado',
     categoria: 'simbolo',
+    coleccion: 'figuras',
     claveNombre: 'tienda.simbolos.cuadrado',
     precio: 120,
     inicial: false,
@@ -181,6 +198,7 @@ export const catalogoArticulos = Object.freeze([
   {
     id: 'simboloEstrella',
     categoria: 'simbolo',
+    coleccion: 'figuras',
     claveNombre: 'tienda.simbolos.estrella',
     precio: 120,
     inicial: false,
@@ -190,6 +208,7 @@ export const catalogoArticulos = Object.freeze([
   {
     id: 'simboloHexagono',
     categoria: 'simbolo',
+    coleccion: 'figuras',
     claveNombre: 'tienda.simbolos.hexagono',
     precio: 120,
     inicial: false,
@@ -382,3 +401,13 @@ export const obtenerArticulosPorCategoria = (categoria) =>
 
 export const obtenerArticulo = (identificador) =>
   catalogoArticulos.find((articulo) => articulo.id === identificador) ?? null
+
+export const coleccionesTienda = Object.freeze([
+  { id: 'colores', claveNombre: 'tienda.colecciones.colores' },
+  { id: 'clasica', claveNombre: 'tienda.colecciones.clasica' },
+  { id: 'figuras', claveNombre: 'tienda.colecciones.figuras' },
+  { id: 'elementos', claveNombre: 'tienda.colecciones.elementos' },
+])
+
+export const obtenerArticulosPorColeccion = (coleccion) =>
+  catalogoArticulos.filter((articulo) => articulo.coleccion === coleccion)

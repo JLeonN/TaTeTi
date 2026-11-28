@@ -77,97 +77,118 @@
         {{ t('tienda.relojBloqueado') }}
       </div>
 
-      <CarruselTienda :titulo="t('tienda.coloresTitulo')" :aria-label="t('tienda.coloresTitulo')">
-        <button
-          v-for="articulo in catalogoColoresOrdenados"
-          :key="articulo.id"
-          class="cuadro-color"
-          type="button"
-          :class="{
-            adquirido: esArticuloAdquirido(articulo),
-            bloqueado: !esArticuloAdquirido(articulo) && !puedeComprarArticulo(articulo),
-            fluor: esArticuloFluor(articulo),
-          }"
-          :style="{ '--color-articulo': articulo.colorVista }"
-          :aria-label="textoAccesibleArticulo(articulo)"
-          :disabled="esArticuloAdquirido(articulo) || !puedeComprarArticulo(articulo)"
-          @click="solicitarCompra(articulo)"
-        >
-          <span v-if="esArticuloFluor(articulo)" class="etiqueta-fluor">
-            <i class="ti ti-sparkles"></i>
-            FLÚOR
-          </span>
-          <span v-if="esArticuloAdquirido(articulo)" class="estado-color">
-            <i class="ti ti-check"></i>
-          </span>
-          <span v-else class="precio-color">
-            <i class="ti ti-trophy"></i>
-            <strong>{{ articulo.precio }}</strong>
-            <small>{{ t('puntuacion.puntos') }}</small>
-          </span>
-          <span class="muestra-color">
-            <FichaVisual ficha="X" :color-id="articulo.id" tamano="2.4rem" />
-            <FichaVisual ficha="O" :color-id="articulo.id" tamano="2.4rem" />
-          </span>
-        </button>
-      </CarruselTienda>
-
-      <CarruselTienda :titulo="t('tienda.simbolosTitulo')" :aria-label="t('tienda.simbolosTitulo')">
-        <button
-          v-for="articulo in catalogoSimbolosOrdenados"
-          :key="articulo.id"
-          class="cuadro-color"
-          type="button"
-          :class="{
-            adquirido: esArticuloAdquirido(articulo),
-            bloqueado: !esArticuloAdquirido(articulo) && !puedeComprarArticulo(articulo),
-          }"
-          :style="{ '--color-articulo': 'var(--color-turno-activo)' }"
-          :aria-label="textoAccesibleArticulo(articulo)"
-          :disabled="esArticuloAdquirido(articulo) || !puedeComprarArticulo(articulo)"
-          @click="solicitarCompra(articulo)"
-        >
-          <span v-if="esArticuloAdquirido(articulo)" class="estado-color"
-            ><i class="ti ti-check"></i
-          ></span>
-          <span v-else class="precio-color"
-            ><i class="ti ti-trophy"></i><strong>{{ articulo.precio }}</strong></span
+      <ColeccionesDesplegables :colecciones="coleccionesTraducidas">
+        <template #contenido="{ coleccion }">
+          <section
+            v-for="categoria in categoriasColeccion(coleccion.id)"
+            :key="categoria"
+            class="grupo-coleccion"
           >
-          <FichaVisual
-            class="muestra-simbolo"
-            ficha="X"
-            :simbolo-id="articulo.id"
-            tamano="2.4rem"
-          />
-        </button>
-      </CarruselTienda>
-
-      <CarruselTienda :titulo="t('tienda.tablerosTitulo')" :aria-label="t('tienda.tablerosTitulo')">
-        <button
-          v-for="articulo in catalogoTablerosOrdenados"
-          :key="articulo.id"
-          class="cuadro-color cuadro-tablero"
-          type="button"
-          :class="{
-            adquirido: esArticuloAdquirido(articulo),
-            bloqueado: !esArticuloAdquirido(articulo) && !puedeComprarArticulo(articulo),
-          }"
-          :style="{ '--color-articulo': 'var(--color-borde-tablero)' }"
-          :aria-label="textoAccesibleArticulo(articulo)"
-          :disabled="esArticuloAdquirido(articulo) || !puedeComprarArticulo(articulo)"
-          @click="solicitarCompra(articulo)"
-        >
-          <span v-if="esArticuloAdquirido(articulo)" class="estado-color">
-            <i class="ti ti-check"></i>
-          </span>
-          <span v-else class="precio-color">
-            <i class="ti ti-trophy"></i>
-            <strong>{{ articulo.precio }}</strong>
-          </span>
-          <VistaPreviaTablero class="muestra-tablero-tienda" :tablero-id="articulo.id" />
-          <span class="nombre-tablero-tienda">{{ t(articulo.claveNombre) }}</span>
-        </button>
-      </CarruselTienda>
+            <h2>
+              {{
+                t(
+                  categoria === 'color'
+                    ? 'tienda.coloresTitulo'
+                    : categoria === 'simbolo'
+                      ? 'tienda.simbolosTitulo'
+                      : 'tienda.tablerosTitulo',
+                )
+              }}
+            </h2>
+            <div class="grilla-articulos" role="list">
+              <template v-if="categoria === 'color'">
+                <button
+                  v-for="articulo in articulosColeccion(coleccion.id, 'color')"
+                  :key="articulo.id"
+                  class="cuadro-color"
+                  type="button"
+                  :class="{
+                    adquirido: esArticuloAdquirido(articulo),
+                    bloqueado: !esArticuloAdquirido(articulo) && !puedeComprarArticulo(articulo),
+                    fluor: esArticuloFluor(articulo),
+                  }"
+                  :style="{ '--color-articulo': articulo.colorVista }"
+                  :aria-label="textoAccesibleArticulo(articulo)"
+                  :disabled="esArticuloAdquirido(articulo) || !puedeComprarArticulo(articulo)"
+                  @click="solicitarCompra(articulo)"
+                >
+                  <span v-if="esArticuloFluor(articulo)" class="etiqueta-fluor">
+                    <i class="ti ti-sparkles"></i>
+                    FLÚOR
+                  </span>
+                  <span v-if="esArticuloAdquirido(articulo)" class="estado-color">
+                    <i class="ti ti-check"></i>
+                  </span>
+                  <span v-else class="precio-color">
+                    <i class="ti ti-trophy"></i>
+                    <strong>{{ articulo.precio }}</strong>
+                    <small>{{ t('puntuacion.puntos') }}</small>
+                  </span>
+                  <span class="muestra-color">
+                    <FichaVisual ficha="X" :color-id="articulo.id" tamano="2.4rem" />
+                    <FichaVisual ficha="O" :color-id="articulo.id" tamano="2.4rem" />
+                  </span>
+                </button>
+              </template>
+              <template v-if="categoria === 'simbolo'">
+                <button
+                  v-for="articulo in articulosColeccion(coleccion.id, 'simbolo')"
+                  :key="articulo.id"
+                  class="cuadro-color"
+                  type="button"
+                  :class="{
+                    adquirido: esArticuloAdquirido(articulo),
+                    bloqueado: !esArticuloAdquirido(articulo) && !puedeComprarArticulo(articulo),
+                  }"
+                  :style="{ '--color-articulo': 'var(--color-turno-activo)' }"
+                  :aria-label="textoAccesibleArticulo(articulo)"
+                  :disabled="esArticuloAdquirido(articulo) || !puedeComprarArticulo(articulo)"
+                  @click="solicitarCompra(articulo)"
+                >
+                  <span v-if="esArticuloAdquirido(articulo)" class="estado-color"
+                    ><i class="ti ti-check"></i
+                  ></span>
+                  <span v-else class="precio-color"
+                    ><i class="ti ti-trophy"></i><strong>{{ articulo.precio }}</strong></span
+                  >
+                  <FichaVisual
+                    class="muestra-simbolo"
+                    ficha="X"
+                    :simbolo-id="articulo.id"
+                    tamano="2.4rem"
+                  />
+                </button>
+              </template>
+              <template v-if="categoria === 'tablero'">
+                <button
+                  v-for="articulo in articulosColeccion(coleccion.id, 'tablero')"
+                  :key="articulo.id"
+                  class="cuadro-color cuadro-tablero"
+                  type="button"
+                  :class="{
+                    adquirido: esArticuloAdquirido(articulo),
+                    bloqueado: !esArticuloAdquirido(articulo) && !puedeComprarArticulo(articulo),
+                  }"
+                  :style="{ '--color-articulo': 'var(--color-borde-tablero)' }"
+                  :aria-label="textoAccesibleArticulo(articulo)"
+                  :disabled="esArticuloAdquirido(articulo) || !puedeComprarArticulo(articulo)"
+                  @click="solicitarCompra(articulo)"
+                >
+                  <span v-if="esArticuloAdquirido(articulo)" class="estado-color">
+                    <i class="ti ti-check"></i>
+                  </span>
+                  <span v-else class="precio-color">
+                    <i class="ti ti-trophy"></i>
+                    <strong>{{ articulo.precio }}</strong>
+                  </span>
+                  <VistaPreviaTablero class="muestra-tablero-tienda" :tablero-id="articulo.id" />
+                  <span class="nombre-tablero-tienda">{{ t(articulo.claveNombre) }}</span>
+                </button>
+              </template>
+            </div>
+          </section>
+        </template>
+      </ColeccionesDesplegables>
     </div>
 
     <ModalConfirmacion
@@ -222,14 +243,13 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import CarruselTienda from 'src/components/Tienda/CarruselTienda.vue'
+import ColeccionesDesplegables from 'src/components/Tienda/ColeccionesDesplegables.vue'
 import FichaVisual from 'src/components/TaTeTi/Compartido/FichaVisual.vue'
 import VistaPreviaTablero from 'src/components/TaTeTi/Compartido/VistaPreviaTablero.vue'
 import ModalConfirmacion from 'src/components/Modales/ModalConfirmacion.vue'
 import {
-  catalogoColores,
-  catalogoSimbolos,
-  catalogoTableros,
+  coleccionesTienda,
+  obtenerArticulosPorColeccion,
   MAXIMO_ANUNCIOS_DIARIOS,
   RECOMPENSA_ANUNCIO,
   RECOMPENSA_DIARIA,
@@ -360,11 +380,20 @@ const ordenarArticulos = (articulos) =>
     return articuloA.precio - articuloB.precio
   })
 
-const catalogoColoresOrdenados = computed(() => ordenarArticulos(catalogoColores))
-
-const catalogoSimbolosOrdenados = computed(() => ordenarArticulos(catalogoSimbolos))
-
-const catalogoTablerosOrdenados = computed(() => ordenarArticulos(catalogoTableros))
+const coleccionesTraducidas = computed(() =>
+  coleccionesTienda.map((coleccion) => ({
+    ...coleccion,
+    titulo: t(coleccion.claveNombre),
+  })),
+)
+const articulosColeccion = (coleccion, categoria) =>
+  ordenarArticulos(
+    obtenerArticulosPorColeccion(coleccion).filter((articulo) => articulo.categoria === categoria),
+  )
+const categoriasColeccion = (coleccion) =>
+  ['color', 'simbolo', 'tablero'].filter(
+    (categoria) => articulosColeccion(coleccion, categoria).length,
+  )
 
 const textoAccesibleArticulo = (articulo) => {
   const nombre = t(articulo.claveNombre)
@@ -399,6 +428,21 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.grilla-articulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 10px;
+}
+.grupo-coleccion {
+  padding: 8px 2px 4px;
+}
+.grupo-coleccion h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
 .pagina-tienda {
   padding: 10px 12px 16px;
   color: var(--color-texto-principal);
