@@ -1282,4 +1282,24 @@ for (const [idioma, [coleccion, piedra, aurora, fiordo]] of Object.entries(texto
   Object.assign(mensajes.tableros, { piedraRunica: piedra, auroraRunica: aurora, fiordoHelado: fiordo })
 }
 
+const textosNuevosTablerosNordicos = {
+  'es-AR': ['Santuario de Odín', 'Puerto vikingo', 'Yggdrasil'],
+  'en-US': ['Odin’s sanctuary', 'Viking harbor', 'Yggdrasil'],
+  'pt-BR': ['Santuário de Odin', 'Porto viking', 'Yggdrasil'],
+  'fr-FR': ['Sanctuaire d’Odin', 'Port viking', 'Yggdrasil'],
+  'it-IT': ['Santuario di Odino', 'Porto vichingo', 'Yggdrasil'],
+  'de-DE': ['Odins Heiligtum', 'Wikingerhafen', 'Yggdrasil'],
+  'ja-JP': ['オーディンの聖域', 'ヴァイキングの港', 'ユグドラシル'],
+  'ko-KR': ['오딘의 성소', '바이킹 항구', '위그드라실'],
+  'sv-SE': ['Odens helgedom', 'Vikingahamn', 'Yggdrasil'],
+  'nb-NO': ['Odins helligdom', 'Vikinghavn', 'Yggdrasil'],
+}
+for (const [idioma, [santuario, puerto, arbol]] of Object.entries(textosNuevosTablerosNordicos)) {
+  Object.assign(mensajesEconomia[idioma].tienda.tableros, {
+    santuarioOdin: santuario,
+    puertoVikingo: puerto,
+    yggdrasil: arbol,
+  })
+}
+
 export default mensajesEconomia

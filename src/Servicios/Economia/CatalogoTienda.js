@@ -13,7 +13,7 @@ const crearTablero = (articulo) => ({
   ...articulo,
   categoria: 'tablero',
   coleccion:
-    ['tableroPiedraRunica', 'tableroAuroraRunica', 'tableroFiordoHelado'].includes(articulo.id)
+    ['tableroPiedraRunica', 'tableroAuroraRunica', 'tableroFiordoHelado', 'tableroSantuarioOdin', 'tableroPuertoVikingo', 'tableroYggdrasil'].includes(articulo.id)
       ? 'nordica'
       : ['tableroFuegoHielo', 'tableroAguaTierra', 'tableroHieloViento', 'tableroFuegoRayo'].includes(articulo.id)
       ? 'elementos'
@@ -578,6 +578,45 @@ export const catalogoArticulos = Object.freeze([
     inicial: false,
     aparienciaTablero: {
       rutaImagen: '/Tableros/Nordica/FiordoHelado.png',
+      tamanoFondo: 'cover',
+      posicionFondo: 'center',
+      oscurecimiento: 72,
+      opacidadCeldas: 44,
+    },
+  }),
+  crearTablero({
+    id: 'tableroSantuarioOdin',
+    claveNombre: 'tienda.tableros.santuarioOdin',
+    precio: 220,
+    inicial: false,
+    aparienciaTablero: {
+      rutaImagen: '/Tableros/Nordica/SantuarioOdin.png',
+      tamanoFondo: 'cover',
+      posicionFondo: 'center',
+      oscurecimiento: 72,
+      opacidadCeldas: 44,
+    },
+  }),
+  crearTablero({
+    id: 'tableroPuertoVikingo',
+    claveNombre: 'tienda.tableros.puertoVikingo',
+    precio: 220,
+    inicial: false,
+    aparienciaTablero: {
+      rutaImagen: '/Tableros/Nordica/PuertoVikingo.png',
+      tamanoFondo: 'cover',
+      posicionFondo: 'center',
+      oscurecimiento: 72,
+      opacidadCeldas: 44,
+    },
+  }),
+  crearTablero({
+    id: 'tableroYggdrasil',
+    claveNombre: 'tienda.tableros.yggdrasil',
+    precio: 220,
+    inicial: false,
+    aparienciaTablero: {
+      rutaImagen: '/Tableros/Nordica/Yggdrasil.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,

@@ -105,11 +105,14 @@ assert.deepEqual(
     'tableroPiedraRunica',
     'tableroAuroraRunica',
     'tableroFiordoHelado',
+    'tableroSantuarioOdin',
+    'tableroPuertoVikingo',
+    'tableroYggdrasil',
   ],
 )
 assert.deepEqual(
   catalogoTableros.map((articulo) => articulo.precio),
-  [0, 0, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 220, 220, 220],
+  [0, 0, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 220, 220, 220, 220, 220, 220],
 )
 assert.deepEqual(
   catalogoTableros.filter((articulo) => articulo.inicial).map((articulo) => articulo.id),
@@ -138,6 +141,9 @@ assert.deepEqual(
     '/Tableros/Nordica/PiedraRunica.png',
     '/Tableros/Nordica/AuroraRunica.png',
     '/Tableros/Nordica/FiordoHelado.png',
+    '/Tableros/Nordica/SantuarioOdin.png',
+    '/Tableros/Nordica/PuertoVikingo.png',
+    '/Tableros/Nordica/Yggdrasil.png',
   ],
 )
 assert.deepEqual(
@@ -159,6 +165,9 @@ assert.deepEqual(
     { oscurecimiento: 70, opacidadCeldas: 44 },
     { oscurecimiento: 76, opacidadCeldas: 40 },
     { oscurecimiento: 68, opacidadCeldas: 46 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
     { oscurecimiento: 72, opacidadCeldas: 44 },
     { oscurecimiento: 72, opacidadCeldas: 44 },
     { oscurecimiento: 72, opacidadCeldas: 44 },
