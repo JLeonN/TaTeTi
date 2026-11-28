@@ -1,5 +1,5 @@
 {
-  "versionDisponible": "4.0.14",
+  "versionDisponible": "4.0.15",
   "urlPlayStore": "https://play.google.com/store/apps/details?id=com.leotateti.tateti",
   "mostrarActualizacion": true,
   "cambios": {
@@ -7,11 +7,9 @@
       {
         "apartado": "Actualizaciones",
         "novedades": [
-          "Elegí entre 13 diseños de tablero, desde estilos clásicos hasta mundos de neón, fuego, hielo y fantasía.",
-          "Comprá y equipá tableros desde la Tienda y cambialos cuando quieras en el Inventario.",
-          "Se sumaron la estrella, el hexágono, el negro y el negro flúor como nuevas opciones para tus fichas.",
-          "El Inventario ahora diferencia con claridad tus colores y símbolos de los que usa NEXUS.",
-          "Tus símbolos y colores elegidos aparecen en el tablero, los turnos, los resultados y los filtros de Estadísticas."
+          "Explorá la Tienda y el Inventario organizados por colecciones.",
+          "Personalizá tus partidas con nuevas fichas de elementos y runas nórdicas, y descubrí nuevos tableros.",
+          "Disfrutá de fondos más visibles y una transición suave al comenzar cada partida."
         ]
       }
     ],
@@ -19,11 +17,9 @@
       {
         "apartado": "Updates",
         "novedades": [
-          "Choose from 13 board designs, ranging from classic styles to neon, fire, ice, and fantasy worlds.",
-          "Buy and equip boards from the Store, then switch them anytime in the Inventory.",
-          "Star, hexagon, black, and neon black are now available as new piece options.",
-          "The Inventory now clearly distinguishes your colors and symbols from those used by NEXUS.",
-          "Your chosen symbols and colors now appear on the board, during turns, in results, and in Statistics filters."
+          "Explore the Store and Inventory, now organized by collection.",
+          "Customize your games with new elemental pieces, Nordic runes, and board designs.",
+          "Enjoy more visible backgrounds and a smooth transition when each game begins."
         ]
       }
     ],
@@ -31,11 +27,9 @@
       {
         "apartado": "Atualizações",
         "novedades": [
-          "Escolha entre 13 designs de tabuleiro, de estilos clássicos a mundos de neon, fogo, gelo e fantasia.",
-          "Compre e equipe tabuleiros na Loja e troque quando quiser no Inventário.",
-          "Estrela, hexágono, preto e preto neon foram adicionados como novas opções para suas peças.",
-          "O Inventário agora diferencia claramente suas cores e símbolos dos usados pelo NEXUS.",
-          "Os símbolos e as cores escolhidos aparecem no tabuleiro, nos turnos, nos resultados e nos filtros de Estatísticas."
+          "Explore a Loja e o Inventário organizados por coleções.",
+          "Personalize suas partidas com novas peças de elementos, runas nórdicas e tabuleiros.",
+          "Aproveite fundos mais visíveis e uma transição suave ao começar cada partida."
         ]
       }
     ],
@@ -43,11 +37,9 @@
       {
         "apartado": "Mises à jour",
         "novedades": [
-          "Choisissez parmi 13 plateaux, des styles classiques aux univers de néon, de feu, de glace et de fantasy.",
-          "Achetez et équipez des plateaux dans la Boutique, puis changez-les à tout moment dans l'Inventaire.",
-          "L'étoile, l'hexagone, le noir et le noir néon rejoignent les options disponibles pour vos pièces.",
-          "L'Inventaire distingue maintenant clairement vos couleurs et symboles de ceux utilisés par NEXUS.",
-          "Vos symboles et couleurs apparaissent sur le plateau, pendant les tours, dans les résultats et les filtres de Statistiques."
+          "Explorez la Boutique et l’Inventaire, désormais organisés par collections.",
+          "Personnalisez vos parties avec de nouvelles pièces élémentaires, des runes nordiques et des plateaux.",
+          "Profitez de fonds plus visibles et d’une transition fluide au début de chaque partie."
         ]
       }
     ],
@@ -55,11 +47,9 @@
       {
         "apartado": "Aggiornamenti",
         "novedades": [
-          "Scegli tra 13 tavole, dagli stili classici ai mondi neon, di fuoco, di ghiaccio e fantasy.",
-          "Acquista ed equipaggia le tavole nel Negozio e cambiale quando vuoi nell'Inventario.",
-          "Stella, esagono, nero e nero neon sono ora disponibili come nuove opzioni per le pedine.",
-          "L'Inventario distingue chiaramente i tuoi colori e simboli da quelli usati da NEXUS.",
-          "I simboli e i colori scelti appaiono sulla tavola, nei turni, nei risultati e nei filtri delle Statistiche."
+          "Esplora il Negozio e l’Inventario, ora organizzati per collezioni.",
+          "Personalizza le partite con nuove pedine degli elementi, rune nordiche e tavole.",
+          "Goditi sfondi più visibili e una transizione fluida all’inizio di ogni partita."
         ]
       }
     ],
@@ -67,11 +57,9 @@
       {
         "apartado": "Aktualisierungen",
         "novedades": [
-          "Wähle aus 13 Spielbrettdesigns – von klassischen Stilen bis zu Neon-, Feuer-, Eis- und Fantasiewelten.",
-          "Kaufe und rüste Spielbretter im Shop aus und wechsle sie jederzeit im Inventar.",
-          "Stern, Sechseck, Schwarz und Neon-Schwarz sind jetzt als neue Spielsteinoptionen verfügbar.",
-          "Das Inventar unterscheidet deine Farben und Symbole jetzt deutlich von denen von NEXUS.",
-          "Deine Symbole und Farben erscheinen auf dem Spielbrett, bei Zügen, in Ergebnissen und in Statistikfiltern."
+          "Entdecke Shop und Inventar, jetzt nach Kollektionen geordnet.",
+          "Gestalte deine Spiele mit neuen Elementfiguren, nordischen Runen und Spielbrettern.",
+          "Freu dich auf besser sichtbare Hintergründe und einen sanften Übergang zum Spielbeginn."
         ]
       }
     ],
@@ -79,11 +67,9 @@
       {
         "apartado": "アップデート",
         "novedades": [
-          "クラシックからネオン、炎、氷、ファンタジーまで、13種類のボードデザインから選べます。",
-          "ショップでボードを購入・装備し、インベントリでいつでも変更できます。",
-          "新しいコマの選択肢として、星、六角形、黒、ネオンブラックが追加されました。",
-          "インベントリで自分とNEXUSの色やシンボルを分かりやすく区別できるようになりました。",
-          "選んだシンボルと色が、盤面、手番、対戦結果、統計フィルターに反映されます。"
+          "ショップとインベントリをコレクション別に探せるようになりました。",
+          "新しい元素のコマや北欧のルーン、ボードで対戦をカスタマイズできます。",
+          "背景が見やすくなり、対戦開始時の切り替えがなめらかになりました。"
         ]
       }
     ],
@@ -91,11 +77,9 @@
       {
         "apartado": "업데이트",
         "novedades": [
-          "클래식부터 네온, 불, 얼음, 판타지 테마까지 13가지 보드 디자인을 선택할 수 있습니다.",
-          "상점에서 보드를 구매하고 장착한 뒤 인벤토리에서 언제든 변경할 수 있습니다.",
-          "새로운 말 옵션으로 별, 육각형, 검정, 네온 블랙이 추가되었습니다.",
-          "인벤토리에서 내 색상과 기호를 NEXUS가 사용하는 항목과 명확하게 구분합니다.",
-          "선택한 기호와 색상이 보드, 차례, 경기 결과, 통계 필터에 반영됩니다."
+          "상점과 인벤토리가 컬렉션별로 정리되었습니다.",
+          "새로운 원소 말과 북유럽 룬, 보드로 게임을 꾸며 보세요.",
+          "배경이 더 잘 보이고 게임을 시작할 때 화면이 부드럽게 전환됩니다."
         ]
       }
     ],
@@ -103,11 +87,9 @@
       {
         "apartado": "Uppdateringar",
         "novedades": [
-          "Välj bland 13 spelbräden, från klassiska stilar till neon-, eld-, is- och fantasivärldar.",
-          "Köp och utrusta spelbräden i Butiken och byt dem när du vill i Inventariet.",
-          "Stjärna, hexagon, svart och neonsvart finns nu som nya alternativ för dina pjäser.",
-          "Inventariet skiljer nu tydligt dina färger och symboler från dem som NEXUS använder.",
-          "Dina valda symboler och färger visas på spelplanen, under turerna, i resultaten och i Statistikfiltren."
+          "Utforska butiken och inventariet, nu organiserade i samlingar.",
+          "Anpassa dina matcher med nya elementpjäser, nordiska runor och spelbräden.",
+          "Njut av tydligare bakgrunder och en mjuk övergång när varje match börjar."
         ]
       }
     ],
@@ -115,11 +97,9 @@
       {
         "apartado": "Oppdateringer",
         "novedades": [
-          "Velg mellom 13 spillebrett, fra klassiske stiler til neon-, ild-, is- og fantasiverdener.",
-          "Kjøp og utstyr spillebrett i Butikken, og bytt dem når du vil i Inventaret.",
-          "Stjerne, sekskant, svart og neonsvart er nå tilgjengelige som nye alternativer for brikkene.",
-          "Inventaret skiller nå tydelig fargene og symbolene dine fra dem NEXUS bruker.",
-          "Valgte symboler og farger vises på brettet, under turene, i resultatene og i Statistikkfiltrene."
+          "Utforsk butikken og inventaret, nå organisert i samlinger.",
+          "Tilpass kampene med nye elementbrikker, norrøne runer og spillebrett.",
+          "Nyt tydeligere bakgrunner og en myk overgang når hver kamp starter."
         ]
       }
     ]

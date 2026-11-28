@@ -1,6 +1,6 @@
 # Resumen general de TaTeTi
 
-> Vigencia: 22 de septiembre de 2026. Versión documentada: `4.0.14`.
+> Vigencia: 28 de noviembre de 2026. Versión documentada: `4.0.15`.
 > Este archivo está pensado como punto de entrada para otra IA. Antes de modificar el proyecto, leer `AGENTS.md` y verificar el código actual.
 
 ## Propósito
@@ -12,8 +12,8 @@ TaTeTi es una aplicación móvil hecha con Vue 3, Quasar 2 y Capacitor 7. Ofrece
 - `/`: partida contra IA.
 - `/jugador-vs-jugador`: multijugador local.
 - `/estadisticas`: rendimiento e historial agregado de partidas contra NEXUS.
-- `/tienda`: recompensas diarias, anuncios recompensados y compra de colores, símbolos y tableros.
-- `/inventario`: equipamiento de colores, símbolos, tablero global y ficha preferida contra NEXUS.
+- `/tienda`: recompensas, anuncios y compra de colores, símbolos y tableros organizados por colecciones.
+- `/inventario`: equipamiento por colecciones de colores, símbolos, tablero global y ficha preferida contra NEXUS.
 - `/configuracion`: nombre e idioma.
 - Cualquier ruta desconocida: página 404.
 
