@@ -1,5 +1,10 @@
 <template>
-  <span class="vista-previa-tablero" :style="estiloTablero" aria-hidden="true">
+  <span
+    class="vista-previa-tablero"
+    :class="{ 'vista-previa-con-imagen': tieneImagen }"
+    :style="estiloTablero"
+    aria-hidden="true"
+  >
     <span v-for="indice in 9" :key="indice" class="celda-previa-tablero"></span>
   </span>
 </template>
@@ -19,6 +24,7 @@ const props = defineProps({
 })
 
 const estiloTablero = computed(() => obtenerEstiloTablero(props.tableroId))
+const tieneImagen = computed(() => estiloTablero.value['--imagen-tablero'] !== 'none')
 </script>
 
 <style scoped>
@@ -52,5 +58,17 @@ const estiloTablero = computed(() => obtenerEstiloTablero(props.tableroId))
     transparent
   );
   border: 1px solid var(--color-borde-tablero);
+}
+.vista-previa-con-imagen {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-fondo) calc(var(--oscurecimiento-tablero) * 0.25), transparent),
+      color-mix(in srgb, var(--color-fondo) calc(var(--oscurecimiento-tablero) * 0.25), transparent)
+    ),
+    var(--imagen-tablero);
+}
+.vista-previa-con-imagen .celda-previa-tablero {
+  background-color: color-mix(in srgb, var(--color-tablero) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-borde-tablero) 55%, transparent);
 }
 </style>
