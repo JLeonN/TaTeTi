@@ -121,23 +121,23 @@ assert.deepEqual(
   [
     null,
     '/favicon.png',
-    '/Tableros/TorbellinoXO.png',
-    '/Tableros/NeonTecnologico.png',
-    '/Tableros/Cosmos.png',
-    '/Tableros/FuegoHielo.png',
-    '/Tableros/BosqueMagico.png',
-    '/Tableros/ArcadeRetro.png',
-    '/Tableros/TrianguloMistico.png',
-    '/Tableros/LaberintoCuadrado.png',
-    '/Tableros/EstrellaCelestial.png',
-    '/Tableros/NucleoHexagonal.png',
-    '/Tableros/FestivalGeometrico.png',
-    '/Tableros/AguaTierra.png',
-    '/Tableros/HieloViento.png',
-    '/Tableros/FuegoRayo.png',
-    '/Tableros/PiedraRunica.png',
-    '/Tableros/AuroraRunica.png',
-    '/Tableros/FiordoHelado.png',
+    '/Tableros/Clasica/TorbellinoXO.png',
+    '/Tableros/Clasica/NeonTecnologico.png',
+    '/Tableros/Clasica/Cosmos.png',
+    '/Tableros/Elementos/FuegoHielo.png',
+    '/Tableros/Clasica/BosqueMagico.png',
+    '/Tableros/Clasica/ArcadeRetro.png',
+    '/Tableros/Figuras/TrianguloMistico.png',
+    '/Tableros/Figuras/LaberintoCuadrado.png',
+    '/Tableros/Figuras/EstrellaCelestial.png',
+    '/Tableros/Figuras/NucleoHexagonal.png',
+    '/Tableros/Figuras/FestivalGeometrico.png',
+    '/Tableros/Elementos/AguaTierra.png',
+    '/Tableros/Elementos/HieloViento.png',
+    '/Tableros/Elementos/FuegoRayo.png',
+    '/Tableros/Nordica/PiedraRunica.png',
+    '/Tableros/Nordica/AuroraRunica.png',
+    '/Tableros/Nordica/FiordoHelado.png',
   ],
 )
 assert.deepEqual(
@@ -239,24 +239,11 @@ for (const [codigo, mensajes] of Object.entries(mensajesEconomia)) {
   assert.ok(mensajes.tienda.colores.negroFluor, `${codigo}: falta el nombre del negro flúor.`)
 }
 
-const recursoTorbellino = await stat(
-  new URL('../public/Tableros/TorbellinoXO.png', import.meta.url),
-)
-assert.ok(recursoTorbellino.isFile() && recursoTorbellino.size > 0)
-for (const archivo of [
-  'NeonTecnologico.png',
-  'Cosmos.png',
-  'FuegoHielo.png',
-  'BosqueMagico.png',
-  'ArcadeRetro.png',
-  'TrianguloMistico.png',
-  'LaberintoCuadrado.png',
-  'EstrellaCelestial.png',
-  'NucleoHexagonal.png',
-  'FestivalGeometrico.png',
-]) {
-  const recurso = await stat(new URL(`../public/Tableros/${archivo}`, import.meta.url))
-  assert.ok(recurso.isFile() && recurso.size > 0, `Falta el tablero ${archivo}.`)
+for (const articulo of catalogoTableros) {
+  const ruta = articulo.aparienciaTablero.rutaImagen
+  if (!ruta?.startsWith('/Tableros/')) continue
+  const recurso = await stat(new URL(`../public${ruta}`, import.meta.url))
+  assert.ok(recurso.isFile() && recurso.size > 0, `Falta el tablero ${ruta}.`)
 }
 
 const contenidoTienda = await readFile(

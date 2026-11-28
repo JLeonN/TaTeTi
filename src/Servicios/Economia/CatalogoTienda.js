@@ -369,7 +369,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/TorbellinoXO.png',
+      rutaImagen: '/Tableros/Clasica/TorbellinoXO.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 68,
@@ -382,7 +382,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/NeonTecnologico.png',
+      rutaImagen: '/Tableros/Clasica/NeonTecnologico.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 78,
@@ -395,7 +395,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/Cosmos.png',
+      rutaImagen: '/Tableros/Clasica/Cosmos.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 75,
@@ -408,7 +408,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/FuegoHielo.png',
+      rutaImagen: '/Tableros/Elementos/FuegoHielo.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
@@ -421,7 +421,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/BosqueMagico.png',
+      rutaImagen: '/Tableros/Clasica/BosqueMagico.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 70,
@@ -434,7 +434,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/ArcadeRetro.png',
+      rutaImagen: '/Tableros/Clasica/ArcadeRetro.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 74,
@@ -447,7 +447,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/TrianguloMistico.png',
+      rutaImagen: '/Tableros/Figuras/TrianguloMistico.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
@@ -460,7 +460,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/LaberintoCuadrado.png',
+      rutaImagen: '/Tableros/Figuras/LaberintoCuadrado.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 78,
@@ -473,7 +473,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/EstrellaCelestial.png',
+      rutaImagen: '/Tableros/Figuras/EstrellaCelestial.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 70,
@@ -486,7 +486,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/NucleoHexagonal.png',
+      rutaImagen: '/Tableros/Figuras/NucleoHexagonal.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 76,
@@ -499,7 +499,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/FestivalGeometrico.png',
+      rutaImagen: '/Tableros/Figuras/FestivalGeometrico.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 68,
@@ -512,7 +512,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/AguaTierra.png',
+      rutaImagen: '/Tableros/Elementos/AguaTierra.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
@@ -525,7 +525,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/HieloViento.png',
+      rutaImagen: '/Tableros/Elementos/HieloViento.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
@@ -538,7 +538,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 200,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/FuegoRayo.png',
+      rutaImagen: '/Tableros/Elementos/FuegoRayo.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
@@ -551,7 +551,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 220,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/PiedraRunica.png',
+      rutaImagen: '/Tableros/Nordica/PiedraRunica.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
@@ -564,7 +564,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 220,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/AuroraRunica.png',
+      rutaImagen: '/Tableros/Nordica/AuroraRunica.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
@@ -577,7 +577,7 @@ export const catalogoArticulos = Object.freeze([
     precio: 220,
     inicial: false,
     aparienciaTablero: {
-      rutaImagen: '/Tableros/FiordoHelado.png',
+      rutaImagen: '/Tableros/Nordica/FiordoHelado.png',
       tamanoFondo: 'cover',
       posicionFondo: 'center',
       oscurecimiento: 72,
