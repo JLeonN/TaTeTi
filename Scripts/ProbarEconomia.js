@@ -59,7 +59,7 @@ assert.deepEqual(
 )
 assert.deepEqual(
   catalogoSimbolos.filter((articulo) => !articulo.inicial).map((articulo) => articulo.precio),
-  [120, 120, 120, 120, 120, 120, 120, 120, 120, 120],
+  [120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 150, 150, 150, 150, 150, 150],
 )
 assert.ok(catalogoSimbolos.every((articulo) => articulo.categoria === 'simbolo'))
 assert.ok(catalogoSimbolos.every((articulo) => catalogoArticulos.includes(articulo)))
@@ -77,6 +77,10 @@ assert.deepEqual(
 assert.deepEqual(
   catalogoSimbolos.filter((articulo) => articulo.coleccion === 'elementos').map((articulo) => articulo.representacion.valor),
   ['fuego', 'hielo', 'agua', 'viento', 'tierra', 'rayo'],
+)
+assert.deepEqual(
+  catalogoSimbolos.filter((articulo) => articulo.coleccion === 'nordica').map((articulo) => articulo.representacion.valor),
+  ['fehu', 'raidho', 'algiz', 'othala', 'tiwaz', 'berkano'],
 )
 assert.equal(TABLERO_PREDETERMINADO_ID, 'tableroClasico')
 assert.deepEqual(
@@ -98,11 +102,14 @@ assert.deepEqual(
     'tableroAguaTierra',
     'tableroHieloViento',
     'tableroFuegoRayo',
+    'tableroPiedraRunica',
+    'tableroAuroraRunica',
+    'tableroFiordoHelado',
   ],
 )
 assert.deepEqual(
   catalogoTableros.map((articulo) => articulo.precio),
-  [0, 0, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200],
+  [0, 0, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 220, 220, 220],
 )
 assert.deepEqual(
   catalogoTableros.filter((articulo) => articulo.inicial).map((articulo) => articulo.id),
@@ -128,6 +135,9 @@ assert.deepEqual(
     '/Tableros/AguaTierra.png',
     '/Tableros/HieloViento.png',
     '/Tableros/FuegoRayo.png',
+    '/Tableros/PiedraRunica.png',
+    '/Tableros/AuroraRunica.png',
+    '/Tableros/FiordoHelado.png',
   ],
 )
 assert.deepEqual(
@@ -149,6 +159,9 @@ assert.deepEqual(
     { oscurecimiento: 70, opacidadCeldas: 44 },
     { oscurecimiento: 76, opacidadCeldas: 40 },
     { oscurecimiento: 68, opacidadCeldas: 46 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
     { oscurecimiento: 72, opacidadCeldas: 44 },
     { oscurecimiento: 72, opacidadCeldas: 44 },
     { oscurecimiento: 72, opacidadCeldas: 44 },

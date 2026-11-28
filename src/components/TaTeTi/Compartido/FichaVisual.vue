@@ -60,6 +60,12 @@ const iconosElementos = {
   viento: ['M3 8h12c4 0 4-5 1-5-2 0-3 1-3 2', 'M2 12h17c4 0 4 5 1 5-2 0-3-1-3-2', 'M4 16h8c4 0 4 5 1 5-2 0-3-1-3-2'],
   tierra: ['M2 20 9 5l4 8 2-3 7 10H2Z', 'm6.5 10 2.5 2 2-1.5M14 14l2 1 1.5-1'],
   rayo: ['M13 2 4 14h7l-1 8 10-13h-7l0-7Z'],
+  fehu: ['M8 3v18M8 8l9-4M8 14l9-4'],
+  raidho: ['M7 3v18M7 3l9 4-9 5 10 9'],
+  algiz: ['M12 21V3M12 12 5 5M12 12l7-7'],
+  othala: ['M12 3 5 10l7 7 7-7-7-7ZM8 14l-4 7M16 14l4 7'],
+  tiwaz: ['M12 3v18M5 10l7-7 7 7'],
+  berkano: ['M7 3v18M7 3l9 5-9 4M7 12l9 4-9 5'],
 }
 const trazosIcono = computed(() =>
   articuloSimbolo.value?.representacion?.tipo === 'icono'

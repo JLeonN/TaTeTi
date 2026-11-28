@@ -13,7 +13,9 @@ const crearTablero = (articulo) => ({
   ...articulo,
   categoria: 'tablero',
   coleccion:
-    ['tableroFuegoHielo', 'tableroAguaTierra', 'tableroHieloViento', 'tableroFuegoRayo'].includes(articulo.id)
+    ['tableroPiedraRunica', 'tableroAuroraRunica', 'tableroFiordoHelado'].includes(articulo.id)
+      ? 'nordica'
+      : ['tableroFuegoHielo', 'tableroAguaTierra', 'tableroHieloViento', 'tableroFuegoRayo'].includes(articulo.id)
       ? 'elementos'
       : [
             'tableroTrianguloMistico',
@@ -275,6 +277,66 @@ export const catalogoArticulos = Object.freeze([
     representacion: { tipo: 'icono', valor: 'rayo' },
     estiloVisual: {},
   },
+  {
+    id: 'simboloFehu',
+    categoria: 'simbolo',
+    coleccion: 'nordica',
+    claveNombre: 'tienda.simbolos.fehu',
+    precio: 150,
+    inicial: false,
+    representacion: { tipo: 'icono', valor: 'fehu' },
+    estiloVisual: {},
+  },
+  {
+    id: 'simboloRaidho',
+    categoria: 'simbolo',
+    coleccion: 'nordica',
+    claveNombre: 'tienda.simbolos.raidho',
+    precio: 150,
+    inicial: false,
+    representacion: { tipo: 'icono', valor: 'raidho' },
+    estiloVisual: {},
+  },
+  {
+    id: 'simboloAlgiz',
+    categoria: 'simbolo',
+    coleccion: 'nordica',
+    claveNombre: 'tienda.simbolos.algiz',
+    precio: 150,
+    inicial: false,
+    representacion: { tipo: 'icono', valor: 'algiz' },
+    estiloVisual: {},
+  },
+  {
+    id: 'simboloOthala',
+    categoria: 'simbolo',
+    coleccion: 'nordica',
+    claveNombre: 'tienda.simbolos.othala',
+    precio: 150,
+    inicial: false,
+    representacion: { tipo: 'icono', valor: 'othala' },
+    estiloVisual: {},
+  },
+  {
+    id: 'simboloTiwaz',
+    categoria: 'simbolo',
+    coleccion: 'nordica',
+    claveNombre: 'tienda.simbolos.tiwaz',
+    precio: 150,
+    inicial: false,
+    representacion: { tipo: 'icono', valor: 'tiwaz' },
+    estiloVisual: {},
+  },
+  {
+    id: 'simboloBerkano',
+    categoria: 'simbolo',
+    coleccion: 'nordica',
+    claveNombre: 'tienda.simbolos.berkano',
+    precio: 150,
+    inicial: false,
+    representacion: { tipo: 'icono', valor: 'berkano' },
+    estiloVisual: {},
+  },
   crearTablero({
     id: 'tableroClasico',
     claveNombre: 'tienda.tableros.clasico',
@@ -483,6 +545,45 @@ export const catalogoArticulos = Object.freeze([
       opacidadCeldas: 44,
     },
   }),
+  crearTablero({
+    id: 'tableroPiedraRunica',
+    claveNombre: 'tienda.tableros.piedraRunica',
+    precio: 220,
+    inicial: false,
+    aparienciaTablero: {
+      rutaImagen: '/Tableros/PiedraRunica.png',
+      tamanoFondo: 'cover',
+      posicionFondo: 'center',
+      oscurecimiento: 72,
+      opacidadCeldas: 44,
+    },
+  }),
+  crearTablero({
+    id: 'tableroAuroraRunica',
+    claveNombre: 'tienda.tableros.auroraRunica',
+    precio: 220,
+    inicial: false,
+    aparienciaTablero: {
+      rutaImagen: '/Tableros/AuroraRunica.png',
+      tamanoFondo: 'cover',
+      posicionFondo: 'center',
+      oscurecimiento: 72,
+      opacidadCeldas: 44,
+    },
+  }),
+  crearTablero({
+    id: 'tableroFiordoHelado',
+    claveNombre: 'tienda.tableros.fiordoHelado',
+    precio: 220,
+    inicial: false,
+    aparienciaTablero: {
+      rutaImagen: '/Tableros/FiordoHelado.png',
+      tamanoFondo: 'cover',
+      posicionFondo: 'center',
+      oscurecimiento: 72,
+      opacidadCeldas: 44,
+    },
+  }),
 ])
 
 export const catalogoColores = Object.freeze(
@@ -506,6 +607,7 @@ export const coleccionesTienda = Object.freeze([
   { id: 'clasica', claveNombre: 'tienda.colecciones.clasica' },
   { id: 'figuras', claveNombre: 'tienda.colecciones.figuras' },
   { id: 'elementos', claveNombre: 'tienda.colecciones.elementos' },
+  { id: 'nordica', claveNombre: 'tienda.colecciones.nordica' },
 ])
 
 export const obtenerArticulosPorColeccion = (coleccion) =>

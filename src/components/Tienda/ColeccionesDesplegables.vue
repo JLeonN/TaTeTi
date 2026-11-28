@@ -14,6 +14,7 @@
           <template v-else-if="coleccion.id === 'clasica'"><span>X</span><span>O</span></template>
           <template v-else-if="coleccion.id === 'figuras'"><span>☆</span><span>△</span></template>
           <template v-else-if="coleccion.id === 'elementos'"><i class="ti ti-flame"></i><i class="ti ti-snowflake"></i></template>
+          <template v-else-if="coleccion.id === 'nordica'"><svg class="arte-runa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M8 8l9-4M8 14l9-4" /></svg><svg class="arte-runa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M12 12 5 5M12 12l7-7" /></svg></template>
         </span>
         <span class="titulo-coleccion">{{ coleccion.titulo }}</span>
         <i class="ti indicador-coleccion" :class="abiertas.has(coleccion.id) ? 'ti-chevron-up' : 'ti-chevron-down'"></i>
@@ -124,6 +125,16 @@ const alternar = (id) => {
 .coleccion-elementos .arte-coleccion > :last-child {
   color: var(--color-catalogo-turquesa);
 }
+.coleccion-nordica .arte-coleccion > :first-child {
+  color: var(--color-catalogo-turquesa);
+}
+.coleccion-nordica .arte-coleccion > :last-child {
+  color: var(--color-catalogo-blanco);
+}
+.arte-runa {
+  width: 1em;
+  height: 1em;
+}
 .tarjeta-coleccion:focus-visible {
   outline: 2px solid var(--color-turno-activo);
   outline-offset: 2px;
@@ -143,7 +154,7 @@ const alternar = (id) => {
 }
 @media (min-width: 700px) {
   .colecciones {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .tarjeta-coleccion {
     min-height: 100px;

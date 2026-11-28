@@ -1263,4 +1263,23 @@ for (const [idioma, [simbolos, tableros]] of Object.entries(textosElementos)) {
   }
 }
 
+const textosNordicos = {
+  'es-AR': ['Nórdica', 'Piedra rúnica', 'Aurora rúnica', 'Fiordo helado'],
+  'en-US': ['Nordic', 'Runestone', 'Runic aurora', 'Frozen fjord'],
+  'pt-BR': ['Nórdica', 'Pedra rúnica', 'Aurora rúnica', 'Fiorde congelado'],
+  'fr-FR': ['Nordique', 'Pierre runique', 'Aurore runique', 'Fjord gelé'],
+  'it-IT': ['Nordica', 'Pietra runica', 'Aurora runica', 'Fiordo ghiacciato'],
+  'de-DE': ['Nordisch', 'Runenstein', 'Runen-Aurora', 'Eisfjord'],
+  'ja-JP': ['北欧', 'ルーン石', 'ルーンのオーロラ', '凍てつくフィヨルド'],
+  'ko-KR': ['북유럽', '룬 문자 바위', '룬 오로라', '얼어붙은 피오르'],
+  'sv-SE': ['Nordisk', 'Runsten', 'Runnorrsken', 'Frusen fjord'],
+  'nb-NO': ['Nordisk', 'Runestein', 'Runenordlys', 'Frossen fjord'],
+}
+for (const [idioma, [coleccion, piedra, aurora, fiordo]] of Object.entries(textosNordicos)) {
+  const mensajes = mensajesEconomia[idioma].tienda
+  mensajes.colecciones.nordica = coleccion
+  Object.assign(mensajes.simbolos, { fehu: 'Fehu', raidho: 'Raidho', algiz: 'Algiz', othala: 'Othala', tiwaz: 'Tiwaz', berkano: 'Berkano' })
+  Object.assign(mensajes.tableros, { piedraRunica: piedra, auroraRunica: aurora, fiordoHelado: fiordo })
+}
+
 export default mensajesEconomia
