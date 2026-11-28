@@ -7,7 +7,10 @@
     :aria-label="etiquetaAccesible || undefined"
     :aria-hidden="etiquetaAccesible ? undefined : 'true'"
   >
-    {{ representacionVisible }}
+    <svg v-if="trazosIcono" class="icono-ficha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path v-for="trazo in trazosIcono" :key="trazo" :d="trazo" />
+    </svg>
+    <template v-else>{{ representacionVisible }}</template>
   </span>
 </template>
 
@@ -50,6 +53,19 @@ const articuloSimbolo = computed(() =>
 const representacionVisible = computed(
   () => articuloSimbolo.value?.representacion?.valor ?? fichaNormalizada.value,
 )
+const iconosElementos = {
+  fuego: ['M12 3c1 4-2 5-2 8-2-1-2-3-2-4-3 3-4 5-4 8a8 8 0 0 0 16 0c0-4-3-8-8-12Z', 'M12 13c-2 2-3 3-3 5a3 3 0 0 0 6 0c0-2-1-3-3-5Z'],
+  hielo: ['M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7', 'm9 4 3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4'],
+  agua: ['M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z', 'M8 15c0 2 1 3 3 4'],
+  viento: ['M3 8h12c4 0 4-5 1-5-2 0-3 1-3 2', 'M2 12h17c4 0 4 5 1 5-2 0-3-1-3-2', 'M4 16h8c4 0 4 5 1 5-2 0-3-1-3-2'],
+  tierra: ['M2 20 9 5l4 8 2-3 7 10H2Z', 'm6.5 10 2.5 2 2-1.5M14 14l2 1 1.5-1'],
+  rayo: ['M13 2 4 14h7l-1 8 10-13h-7l0-7Z'],
+}
+const trazosIcono = computed(() =>
+  articuloSimbolo.value?.representacion?.tipo === 'icono'
+    ? iconosElementos[articuloSimbolo.value.representacion.valor]
+    : null,
+)
 const estiloFicha = computed(() => {
   const estilos = {}
   if (props.tamano) estilos.fontSize = props.tamano
@@ -70,6 +86,11 @@ const estiloFicha = computed(() => {
     estilos.WebkitTextStroke = `${articuloSimbolo.value.estiloVisual.grosorContorno} currentColor`
     estilos.paintOrder = 'stroke fill'
   }
+  if (trazosIcono.value) {
+    estilos.filter = articuloColor.value?.id.endsWith('Fluor')
+      ? 'drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor)'
+      : 'drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35))'
+  }
   return estilos
 })
 </script>
@@ -80,6 +101,11 @@ const estiloFicha = computed(() => {
   font-weight: 900;
   line-height: 1;
   user-select: none;
+}
+.icono-ficha {
+  display: block;
+  width: 1em;
+  height: 1em;
 }
 .ficha-x {
   color: var(--color-ficha-x);

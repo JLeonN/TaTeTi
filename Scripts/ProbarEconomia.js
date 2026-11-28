@@ -59,20 +59,24 @@ assert.deepEqual(
 )
 assert.deepEqual(
   catalogoSimbolos.filter((articulo) => !articulo.inicial).map((articulo) => articulo.precio),
-  [120, 120, 120, 120],
+  [120, 120, 120, 120, 120, 120, 120, 120, 120, 120],
 )
 assert.ok(catalogoSimbolos.every((articulo) => articulo.categoria === 'simbolo'))
 assert.ok(catalogoSimbolos.every((articulo) => catalogoArticulos.includes(articulo)))
 assert.deepEqual(
-  catalogoSimbolos.slice(2).map((articulo) => articulo.representacion.valor),
+  catalogoSimbolos.slice(2, 6).map((articulo) => articulo.representacion.valor),
   ['△', '□', '☆', '⬡'],
 )
 assert.deepEqual(
-  catalogoSimbolos.slice(-2).map(({ id, estiloVisual }) => ({ id, estiloVisual })),
+  catalogoSimbolos.slice(4, 6).map(({ id, estiloVisual }) => ({ id, estiloVisual })),
   [
     { id: 'simboloEstrella', estiloVisual: { grosorContorno: '0.125em' } },
     { id: 'simboloHexagono', estiloVisual: { grosorContorno: '0.125em' } },
   ],
+)
+assert.deepEqual(
+  catalogoSimbolos.filter((articulo) => articulo.coleccion === 'elementos').map((articulo) => articulo.representacion.valor),
+  ['fuego', 'hielo', 'agua', 'viento', 'tierra', 'rayo'],
 )
 assert.equal(TABLERO_PREDETERMINADO_ID, 'tableroClasico')
 assert.deepEqual(
@@ -91,11 +95,14 @@ assert.deepEqual(
     'tableroEstrellaCelestial',
     'tableroNucleoHexagonal',
     'tableroFestivalGeometrico',
+    'tableroAguaTierra',
+    'tableroHieloViento',
+    'tableroFuegoRayo',
   ],
 )
 assert.deepEqual(
   catalogoTableros.map((articulo) => articulo.precio),
-  [0, 0, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200],
+  [0, 0, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200],
 )
 assert.deepEqual(
   catalogoTableros.filter((articulo) => articulo.inicial).map((articulo) => articulo.id),
@@ -118,6 +125,9 @@ assert.deepEqual(
     '/Tableros/EstrellaCelestial.png',
     '/Tableros/NucleoHexagonal.png',
     '/Tableros/FestivalGeometrico.png',
+    '/Tableros/AguaTierra.png',
+    '/Tableros/HieloViento.png',
+    '/Tableros/FuegoRayo.png',
   ],
 )
 assert.deepEqual(
@@ -139,6 +149,9 @@ assert.deepEqual(
     { oscurecimiento: 70, opacidadCeldas: 44 },
     { oscurecimiento: 76, opacidadCeldas: 40 },
     { oscurecimiento: 68, opacidadCeldas: 46 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
+    { oscurecimiento: 72, opacidadCeldas: 44 },
   ],
 )
 assert.ok(

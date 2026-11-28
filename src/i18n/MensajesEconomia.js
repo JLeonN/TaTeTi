@@ -1242,4 +1242,25 @@ for (const [idioma, [nombres, combinar, vacia]] of Object.entries(textosColeccio
   mensajesEconomia[idioma].inventario.coleccionVacia = vacia
 }
 
+const textosElementos = {
+  'es-AR': [['Fuego', 'Hielo', 'Agua', 'Viento', 'Tierra', 'Rayo'], ['Agua y tierra', 'Hielo y viento', 'Fuego y rayo']],
+  'en-US': [['Fire', 'Ice', 'Water', 'Wind', 'Earth', 'Lightning'], ['Water and earth', 'Ice and wind', 'Fire and lightning']],
+  'pt-BR': [['Fogo', 'Gelo', 'Água', 'Vento', 'Terra', 'Raio'], ['Água e terra', 'Gelo e vento', 'Fogo e raio']],
+  'fr-FR': [['Feu', 'Glace', 'Eau', 'Vent', 'Terre', 'Éclair'], ['Eau et terre', 'Glace et vent', 'Feu et éclair']],
+  'it-IT': [['Fuoco', 'Ghiaccio', 'Acqua', 'Vento', 'Terra', 'Fulmine'], ['Acqua e terra', 'Ghiaccio e vento', 'Fuoco e fulmine']],
+  'de-DE': [['Feuer', 'Eis', 'Wasser', 'Wind', 'Erde', 'Blitz'], ['Wasser und Erde', 'Eis und Wind', 'Feuer und Blitz']],
+  'ja-JP': [['炎', '氷', '水', '風', '大地', '雷'], ['水と大地', '氷と風', '炎と雷']],
+  'ko-KR': [['불', '얼음', '물', '바람', '대지', '번개'], ['물과 대지', '얼음과 바람', '불과 번개']],
+  'sv-SE': [['Eld', 'Is', 'Vatten', 'Vind', 'Jord', 'Blixt'], ['Vatten och jord', 'Is och vind', 'Eld och blixt']],
+  'nb-NO': [['Ild', 'Is', 'Vann', 'Vind', 'Jord', 'Lyn'], ['Vann og jord', 'Is og vind', 'Ild og lyn']],
+}
+for (const [idioma, [simbolos, tableros]] of Object.entries(textosElementos)) {
+  for (const [indice, clave] of ['fuego', 'hielo', 'agua', 'viento', 'tierra', 'rayo'].entries()) {
+    mensajesEconomia[idioma].tienda.simbolos[clave] = simbolos[indice]
+  }
+  for (const [indice, clave] of ['aguaTierra', 'hieloViento', 'fuegoRayo'].entries()) {
+    mensajesEconomia[idioma].tienda.tableros[clave] = tableros[indice]
+  }
+}
+
 export default mensajesEconomia
