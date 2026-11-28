@@ -1,6 +1,10 @@
 <template>
   <div class="contenedor-tablero">
-    <div class="tablero-tateti" :style="estiloTablero">
+    <div
+      class="tablero-tateti"
+      :class="{ 'tablero-vacio-con-imagen': tableroVacioConImagen }"
+      :style="estiloTablero"
+    >
       <CeldaTaTeTi
         v-for="(valor, indice) in tablero"
         :key="indice"
@@ -57,6 +61,9 @@ const props = defineProps({
 const emit = defineEmits(['jugada'])
 const { tableroEquipado } = usarEconomia()
 const estiloTablero = computed(() => obtenerEstiloTablero(tableroEquipado.value))
+const tableroVacioConImagen = computed(
+  () => estiloTablero.value['--imagen-tablero'] !== 'none' && props.tablero.every((celda) => !celda),
+)
 
 const manejarClickCelda = (indice) => {
   emit('jugada', indice)
@@ -99,6 +106,7 @@ const obtenerCoordenadasLinea = () => {
   flex: 0 1 auto;
 }
 .tablero-tateti {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
@@ -107,18 +115,32 @@ const obtenerCoordenadasLinea = () => {
   aspect-ratio: 1;
   padding: 16px;
   background-color: var(--color-fondo);
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--color-fondo) var(--oscurecimiento-tablero), transparent),
-      color-mix(in srgb, var(--color-fondo) var(--oscurecimiento-tablero), transparent)
-    ),
-    var(--imagen-tablero);
-  background-position: center, var(--posicion-fondo-tablero);
+  background-image: var(--imagen-tablero);
+  background-position: var(--posicion-fondo-tablero);
   background-repeat: no-repeat;
-  background-size: cover, var(--tamano-fondo-tablero);
+  background-size: var(--tamano-fondo-tablero);
   border: 2px solid var(--color-borde-tablero);
   border-radius: 12px;
   box-shadow: 0 8px 24px var(--color-sombra-tablero);
+}
+.tablero-tateti::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--color-fondo) var(--oscurecimiento-tablero), transparent);
+  pointer-events: none;
+  transition: opacity 2s ease-in-out;
+}
+.tablero-vacio-con-imagen {
+  --opacidad-celdas-visible: 10%;
+  --color-borde-celda: color-mix(in srgb, var(--color-borde-tablero) 55%, transparent);
+}
+.tablero-vacio-con-imagen::before {
+  opacity: 0.25;
+}
+.tablero-tateti :deep(.celda-tateti) {
+  position: relative;
 }
 .linea-ganadora {
   position: absolute;

@@ -48,11 +48,11 @@ const manejarClick = () => {
   justify-content: center;
   background-color: color-mix(
     in srgb,
-    var(--color-tablero) var(--opacidad-celdas-tablero, 100%),
+    var(--color-tablero) var(--opacidad-celdas-visible, var(--opacidad-celdas-tablero, 100%)),
     transparent
   );
-  border: 2px solid var(--color-borde-tablero);
-  transition: all 0.2s ease;
+  border: 2px solid var(--color-borde-celda, var(--color-borde-tablero));
+  transition: background-color 2s ease-in-out, border-color 2s ease-in-out;
   cursor: not-allowed;
 }
 .celda-clickeable {
@@ -61,7 +61,7 @@ const manejarClick = () => {
 .celda-clickeable:hover {
   background-color: color-mix(
     in srgb,
-    var(--color-fondo-alterno) var(--opacidad-celdas-tablero, 100%),
+    var(--color-fondo-alterno) var(--opacidad-celdas-visible, var(--opacidad-celdas-tablero, 100%)),
     transparent
   );
   border-color: var(--color-turno-activo);
