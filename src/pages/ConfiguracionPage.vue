@@ -12,21 +12,27 @@
       <!-- Componente de configuración de idioma -->
       <ConfiguracionIdioma />
       <div class="seccion-privacidad">
-        <h2>{{ t('privacidad.titulo') }}</h2>
+        <h2 class="encabezado-privacidad">
+          <i class="ti ti-shield-lock icono-md icono-primario" aria-hidden="true"></i>
+          <span class="titulo-seccion">{{ t('privacidad.titulo') }}</span>
+        </h2>
         <a
+          class="boton-base boton-primario enlace-privacidad"
           href="https://jleonn.github.io/TaTeTi/Privacidad.html"
           target="_blank"
           rel="noopener noreferrer"
         >
-          {{ t('privacidad.politica') }}
+          <i class="ti ti-file-description" aria-hidden="true"></i>
+          <span>{{ t('privacidad.politica') }}</span>
         </a>
         <button
-          v-if="opcionesPrivacidadNecesarias"
+          v-if="esAndroid && opcionesPrivacidadNecesarias"
           type="button"
           class="boton-base boton-primario"
           @click="mostrarOpcionesPrivacidad"
         >
-          {{ t('privacidad.opciones') }}
+          <i class="ti ti-adjustments" aria-hidden="true"></i>
+          <span>{{ t('privacidad.opciones') }}</span>
         </button>
       </div>
     </div>
@@ -35,6 +41,7 @@
 
 <script setup>
 import { nextTick, onMounted, ref, watch } from 'vue'
+import { Capacitor } from '@capacitor/core'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ConfiguracionUsuario from '../components/configuración/ConfiguracionUsuario.vue'
@@ -44,6 +51,7 @@ import { usePublicidad } from '../components/Composables/usePublicidad'
 const { t } = useI18n()
 const route = useRoute()
 const configuracionUsuario = ref(null)
+const esAndroid = Capacitor.getPlatform() === 'android'
 const { opcionesPrivacidadNecesarias, mostrarOpcionesPrivacidad } = usePublicidad()
 
 const enfocarConfiguracionUsuario = async () => {
@@ -75,12 +83,16 @@ watch(() => route.query.solicitud, enfocarConfiguracionUsuario)
   gap: 16px;
   padding: 20px;
 }
-.seccion-privacidad h2 {
-  font-size: 1.2rem;
+.encabezado-privacidad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-borde-tablero);
   line-height: 1.4;
   margin: 0;
 }
-.seccion-privacidad a {
-  color: var(--color-texto-principal);
+.enlace-privacidad {
+  text-decoration: none;
 }
 </style>
