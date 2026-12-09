@@ -7,6 +7,7 @@ on:
     paths:
       - public/version.json
       - public/index.html
+      - public/Condiciones.html
       - .github/workflows/PublicarVersion.yml
   workflow_dispatch:
 
@@ -34,6 +35,7 @@ jobs:
           mkdir PublicacionPages
           cp public/version.json PublicacionPages/version.json
           cp public/index.html PublicacionPages/index.html
+          cp public/Condiciones.html PublicacionPages/Condiciones.html
       - name: Subir artefacto
         uses: actions/upload-pages-artifact@v4
         with:
