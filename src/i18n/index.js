@@ -13,16 +13,16 @@ import mensajesInvitacionTienda from './MensajesInvitacionTienda.js'
 import { idiomasHabilitados } from './ConfiguracionIdiomas'
 
 const mensajesPrivacidad = {
-  'es-AR': { titulo: 'Privacidad de anuncios', opciones: 'Opciones de privacidad' },
-  'en-US': { titulo: 'Ad privacy', opciones: 'Privacy options' },
-  'pt-BR': { titulo: 'Privacidade dos anúncios', opciones: 'Opções de privacidade' },
-  'fr-FR': { titulo: 'Confidentialité des annonces', opciones: 'Options de confidentialité' },
-  'it-IT': { titulo: 'Privacy degli annunci', opciones: 'Opzioni sulla privacy' },
-  'de-DE': { titulo: 'Datenschutz für Werbung', opciones: 'Datenschutzoptionen' },
-  'ja-JP': { titulo: '広告のプライバシー', opciones: 'プライバシー設定' },
-  'ko-KR': { titulo: '광고 개인정보 보호', opciones: '개인정보 보호 설정' },
-  'sv-SE': { titulo: 'Annonsintegritet', opciones: 'Integritetsalternativ' },
-  'nb-NO': { titulo: 'Personvern for annonser', opciones: 'Personvernvalg' },
+  'es-AR': { titulo: 'Privacidad', opciones: 'Opciones de privacidad', politica: 'Política de privacidad' },
+  'en-US': { titulo: 'Privacy', opciones: 'Privacy options', politica: 'Privacy policy' },
+  'pt-BR': { titulo: 'Privacidade', opciones: 'Opções de privacidade', politica: 'Política de privacidade' },
+  'fr-FR': { titulo: 'Confidentialité', opciones: 'Options de confidentialité', politica: 'Politique de confidentialité' },
+  'it-IT': { titulo: 'Privacy', opciones: 'Opzioni sulla privacy', politica: 'Informativa sulla privacy' },
+  'de-DE': { titulo: 'Datenschutz', opciones: 'Datenschutzoptionen', politica: 'Datenschutzerklärung' },
+  'ja-JP': { titulo: 'プライバシー', opciones: 'プライバシー設定', politica: 'プライバシーポリシー' },
+  'ko-KR': { titulo: '개인정보 보호', opciones: '개인정보 보호 설정', politica: '개인정보 처리방침' },
+  'sv-SE': { titulo: 'Integritet', opciones: 'Integritetsalternativ', politica: 'Integritetspolicy' },
+  'nb-NO': { titulo: 'Personvern', opciones: 'Personvernvalg', politica: 'Personvernerklæring' },
 }
 
 const mensajesPorIdioma = {

@@ -11,9 +11,21 @@
 
       <!-- Componente de configuración de idioma -->
       <ConfiguracionIdioma />
-      <div v-if="opcionesPrivacidadNecesarias" class="seccion-privacidad">
+      <div class="seccion-privacidad">
         <h2>{{ t('privacidad.titulo') }}</h2>
-        <button type="button" class="boton-base boton-primario" @click="mostrarOpcionesPrivacidad">
+        <a
+          href="https://jleonn.github.io/TaTeTi/Privacidad.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ t('privacidad.politica') }}
+        </a>
+        <button
+          v-if="opcionesPrivacidadNecesarias"
+          type="button"
+          class="boton-base boton-primario"
+          @click="mostrarOpcionesPrivacidad"
+        >
           {{ t('privacidad.opciones') }}
         </button>
       </div>
@@ -58,11 +70,17 @@ watch(() => route.query.solicitud, enfocarConfiguracionUsuario)
   background-color: var(--color-fondo-alterno);
   border: 2px solid var(--color-borde-tablero);
   border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   padding: 20px;
 }
 .seccion-privacidad h2 {
   font-size: 1.2rem;
   line-height: 1.4;
-  margin: 0 0 16px;
+  margin: 0;
+}
+.seccion-privacidad a {
+  color: var(--color-texto-principal);
 }
 </style>
