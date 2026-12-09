@@ -26,6 +26,7 @@ const recompensadoCargando = ref(false)
 const recompensadoMostrando = ref(false)
 const manejadoresEventosBanner = []
 const manejadoresEventosRecompensado = []
+let promesaInicializacionPublicidad = null
 
 const actualizarAlturaBanner = (altura = 0) => {
   if (typeof document === 'undefined') {
@@ -96,29 +97,34 @@ export function usePublicidad() {
   // INICIALIZAR ADMOB
   // ==========================================================================
   const inicializarAdMob = async () => {
-    try {
-      const informacion = await AdMob.requestConsentInfo()
-      opcionesPrivacidadNecesarias.value = informacion.privacyOptionsRequirementStatus === 'REQUIRED'
-      const consentimiento = await AdMob.showConsentForm()
-      opcionesPrivacidadNecesarias.value = consentimiento.privacyOptionsRequirementStatus === 'REQUIRED'
-      if (!consentimiento.canRequestAds) return
-      await AdMob.initialize({
-        requestTrackingAuthorization: true,
-        testingDevices: [],
-        initializeForTesting: esModoPruebaPublicidad,
-      })
+    if (promesaInicializacionPublicidad) return promesaInicializacionPublicidad
+    promesaInicializacionPublicidad = (async () => {
+      try {
+        const informacion = await AdMob.requestConsentInfo()
+        opcionesPrivacidadNecesarias.value = informacion.privacyOptionsRequirementStatus === 'REQUIRED'
+        const consentimiento = await AdMob.showConsentForm()
+        opcionesPrivacidadNecesarias.value = consentimiento.privacyOptionsRequirementStatus === 'REQUIRED'
+        if (!consentimiento.canRequestAds) return
+        await AdMob.initialize({
+          requestTrackingAuthorization: true,
+          testingDevices: [],
+          initializeForTesting: esModoPruebaPublicidad,
+        })
 
-      admobInicializado.value = true
-      console.log('✅ AdMob inicializado correctamente')
-    } catch (error) {
-      console.error('❌ Error al inicializar AdMob:', error)
-    }
+        admobInicializado.value = true
+        console.log('✅ AdMob inicializado correctamente')
+      } catch (error) {
+        console.error('❌ Error al inicializar AdMob:', error)
+      }
+    })()
+    return promesaInicializacionPublicidad
   }
 
   const mostrarOpcionesPrivacidad = async () => {
     try {
       await AdMob.showPrivacyOptionsForm()
       admobInicializado.value = false
+      promesaInicializacionPublicidad = null
       recompensadoDisponible.value = false
       intersticialDisponible.value = false
       await eliminarBanner()
@@ -210,6 +216,7 @@ export function usePublicidad() {
   // PREPARAR INTERSTICIAL
   // ==========================================================================
   const prepararIntersticial = async () => {
+    await inicializarAdMob()
     if (!admobInicializado.value) {
       console.warn('⚠️ AdMob no está inicializado todavía')
       return false
@@ -245,6 +252,7 @@ export function usePublicidad() {
   }
 
   const prepararRecompensado = async () => {
+    await inicializarAdMob()
     if (!admobInicializado.value || recompensadoCargando.value || recompensadoDisponible.value) {
       return recompensadoDisponible.value
     }
