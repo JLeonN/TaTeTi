@@ -12,6 +12,19 @@ import mensajesEconomia from './MensajesEconomia.js'
 import mensajesInvitacionTienda from './MensajesInvitacionTienda.js'
 import { idiomasHabilitados } from './ConfiguracionIdiomas'
 
+const mensajesPrivacidad = {
+  'es-AR': { titulo: 'Privacidad de anuncios', opciones: 'Opciones de privacidad' },
+  'en-US': { titulo: 'Ad privacy', opciones: 'Privacy options' },
+  'pt-BR': { titulo: 'Privacidade dos anúncios', opciones: 'Opções de privacidade' },
+  'fr-FR': { titulo: 'Confidentialité des annonces', opciones: 'Options de confidentialité' },
+  'it-IT': { titulo: 'Privacy degli annunci', opciones: 'Opzioni sulla privacy' },
+  'de-DE': { titulo: 'Datenschutz für Werbung', opciones: 'Datenschutzoptionen' },
+  'ja-JP': { titulo: '広告のプライバシー', opciones: 'プライバシー設定' },
+  'ko-KR': { titulo: '광고 개인정보 보호', opciones: '개인정보 보호 설정' },
+  'sv-SE': { titulo: 'Annonsintegritet', opciones: 'Integritetsalternativ' },
+  'nb-NO': { titulo: 'Personvern for annonser', opciones: 'Personvernvalg' },
+}
+
 const mensajesPorIdioma = {
   'es-AR': { ...esAR, ...mensajesEconomia['es-AR'], ...mensajesInvitacionTienda['es-AR'] },
   'en-US': { ...enUS, ...mensajesEconomia['en-US'], ...mensajesInvitacionTienda['en-US'] },
@@ -34,5 +47,8 @@ if (codigosSinMensajes.length > 0) {
 }
 
 export default Object.fromEntries(
-  idiomasHabilitados.map((idioma) => [idioma.codigoApp, mensajesPorIdioma[idioma.codigoApp]]),
+  idiomasHabilitados.map((idioma) => [
+    idioma.codigoApp,
+    { ...mensajesPorIdioma[idioma.codigoApp], privacidad: mensajesPrivacidad[idioma.codigoApp] },
+  ]),
 )

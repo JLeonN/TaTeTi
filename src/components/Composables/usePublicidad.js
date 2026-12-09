@@ -18,7 +18,9 @@ console.log(`AdMob en modo: ${esModoPruebaPublicidad ? 'PRUEBA' : 'PRODUCCIÓN'}
 // ESTADO GLOBAL
 // ============================================================================
 const admobInicializado = ref(false)
+const opcionesPrivacidadNecesarias = ref(false)
 const bannerVisible = ref(false)
+const intersticialDisponible = ref(false)
 const recompensadoDisponible = ref(false)
 const recompensadoCargando = ref(false)
 const recompensadoMostrando = ref(false)
@@ -95,6 +97,11 @@ export function usePublicidad() {
   // ==========================================================================
   const inicializarAdMob = async () => {
     try {
+      const informacion = await AdMob.requestConsentInfo()
+      opcionesPrivacidadNecesarias.value = informacion.privacyOptionsRequirementStatus === 'REQUIRED'
+      const consentimiento = await AdMob.showConsentForm()
+      opcionesPrivacidadNecesarias.value = consentimiento.privacyOptionsRequirementStatus === 'REQUIRED'
+      if (!consentimiento.canRequestAds) return
       await AdMob.initialize({
         requestTrackingAuthorization: true,
         testingDevices: [],
@@ -105,6 +112,20 @@ export function usePublicidad() {
       console.log('✅ AdMob inicializado correctamente')
     } catch (error) {
       console.error('❌ Error al inicializar AdMob:', error)
+    }
+  }
+
+  const mostrarOpcionesPrivacidad = async () => {
+    try {
+      await AdMob.showPrivacyOptionsForm()
+      admobInicializado.value = false
+      recompensadoDisponible.value = false
+      intersticialDisponible.value = false
+      await eliminarBanner()
+      await inicializarAdMob()
+      if (admobInicializado.value) await mostrarBanner()
+    } catch (error) {
+      console.error('Error al actualizar las opciones de privacidad:', error)
     }
   }
 
@@ -199,6 +220,7 @@ export function usePublicidad() {
         adId: idsPublicidad.intersticial,
       })
 
+      intersticialDisponible.value = true
       console.log('✅ Intersticial preparado')
       return true
     } catch (error) {
@@ -211,10 +233,13 @@ export function usePublicidad() {
   // MOSTRAR INTERSTICIAL
   // ==========================================================================
   const mostrarIntersticial = async () => {
+    if (!admobInicializado.value || !intersticialDisponible.value) return
     try {
       await AdMob.showInterstitial()
+      intersticialDisponible.value = false
       console.log('✅ Intersticial mostrado')
     } catch (error) {
+      intersticialDisponible.value = false
       console.error('❌ Error al mostrar intersticial:', error)
     }
   }
@@ -238,7 +263,9 @@ export function usePublicidad() {
   }
 
   const mostrarRecompensado = async () => {
-    if (!recompensadoDisponible.value || recompensadoMostrando.value) return null
+    if (!admobInicializado.value || !recompensadoDisponible.value || recompensadoMostrando.value) {
+      return null
+    }
     try {
       recompensadoMostrando.value = true
       const recompensa = await AdMob.showRewardVideoAd()
@@ -257,6 +284,8 @@ export function usePublicidad() {
   // ==========================================================================
   return {
     admobInicializado,
+    opcionesPrivacidadNecesarias,
+    mostrarOpcionesPrivacidad,
     bannerVisible,
     inicializarAdMob,
     mostrarBanner,

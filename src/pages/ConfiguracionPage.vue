@@ -11,6 +11,12 @@
 
       <!-- Componente de configuración de idioma -->
       <ConfiguracionIdioma />
+      <div v-if="opcionesPrivacidadNecesarias" class="seccion-privacidad">
+        <h2>{{ t('privacidad.titulo') }}</h2>
+        <button type="button" class="boton-base boton-primario" @click="mostrarOpcionesPrivacidad">
+          {{ t('privacidad.opciones') }}
+        </button>
+      </div>
     </div>
   </q-page>
 </template>
@@ -21,10 +27,12 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ConfiguracionUsuario from '../components/configuración/ConfiguracionUsuario.vue'
 import ConfiguracionIdioma from '../components/configuración/ConfiguracionIdioma.vue'
+import { usePublicidad } from '../components/Composables/usePublicidad'
 
 const { t } = useI18n()
 const route = useRoute()
 const configuracionUsuario = ref(null)
+const { opcionesPrivacidadNecesarias, mostrarOpcionesPrivacidad } = usePublicidad()
 
 const enfocarConfiguracionUsuario = async () => {
   if (route.query.enfocar !== 'usuario') return
@@ -45,5 +53,16 @@ watch(() => route.query.solicitud, enfocarConfiguracionUsuario)
 .contenedor-configuracion {
   max-width: 600px;
   margin: 0 auto;
+}
+.seccion-privacidad {
+  background-color: var(--color-fondo-alterno);
+  border: 2px solid var(--color-borde-tablero);
+  border-radius: 12px;
+  padding: 20px;
+}
+.seccion-privacidad h2 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0 0 16px;
 }
 </style>

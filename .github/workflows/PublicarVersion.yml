@@ -8,6 +8,7 @@ on:
       - public/version.json
       - public/index.html
       - public/Condiciones.html
+      - public/Privacidad.html
       - .github/workflows/PublicarVersion.yml
   workflow_dispatch:
 
@@ -36,6 +37,7 @@ jobs:
           cp public/version.json PublicacionPages/version.json
           cp public/index.html PublicacionPages/index.html
           cp public/Condiciones.html PublicacionPages/Condiciones.html
+          cp public/Privacidad.html PublicacionPages/Privacidad.html
       - name: Subir artefacto
         uses: actions/upload-pages-artifact@v4
         with:
