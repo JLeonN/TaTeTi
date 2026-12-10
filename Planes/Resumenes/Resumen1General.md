@@ -1,6 +1,6 @@
 # Resumen general de TaTeTi
 
-> Vigencia: 28 de noviembre de 2026. Versión documentada: `4.0.15`.
+> Vigencia: 10 de diciembre de 2026. Versión documentada: `4.0.16`.
 > Este archivo está pensado como punto de entrada para otra IA. Antes de modificar el proyecto, leer `AGENTS.md` y verificar el código actual.
 
 ## Propósito
@@ -14,7 +14,7 @@ TaTeTi es una aplicación móvil hecha con Vue 3, Quasar 2 y Capacitor 7. Ofrece
 - `/estadisticas`: rendimiento e historial agregado de partidas contra NEXUS.
 - `/tienda`: recompensas, anuncios y compra de colores, símbolos y tableros organizados por colecciones.
 - `/inventario`: equipamiento por colecciones de colores, símbolos, tablero global y ficha preferida contra NEXUS.
-- `/configuracion`: nombre e idioma.
+- `/configuracion`: nombre, idioma y acceso a privacidad.
 - Cualquier ruta desconocida: página 404.
 
 ## Arquitectura
@@ -98,6 +98,7 @@ TaTeTi es una aplicación móvil hecha con Vue 3, Quasar 2 y Capacitor 7. Ofrece
 - `app.css` define `--altura-pantalla`, `--altura-header`, `--altura-banner-publicidad`, `--espacio-inferior-contenido` y `--altura-pagina`.
 - Se usa `100dvh` con fallback compatible.
 - AdMob usa `ADAPTIVE_BANNER`.
+- El consentimiento de publicidad se consulta antes de inicializar AdMob; las opciones de privacidad se muestran en Android cuando son necesarias.
 - `usePublicidad.js` escucha el tamaño real del banner, actualiza la variable global y libera el espacio si se oculta o falla.
 - Las recompensas programan una única actualización para la próxima medianoche local o el final de un bloqueo horario.
 

@@ -4,7 +4,7 @@
 
 ## Alcance
 
-La página `/configuracion` permite cambiar el nombre y el idioma. Ambos valores usan composables singleton y Capacitor Preferences, por lo que se actualizan de forma reactiva y persisten entre sesiones.
+La página `/configuracion` permite cambiar el nombre y el idioma y acceder a la política de privacidad. En Android también muestra las opciones de privacidad cuando son necesarias. El nombre y el idioma usan composables singleton y Capacitor Preferences, por lo que se actualizan de forma reactiva y persisten entre sesiones.
 
 ## Archivos
 
